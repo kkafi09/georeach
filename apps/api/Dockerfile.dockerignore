@@ -1,0 +1,15 @@
+# dipakai buildkit untuk -f apps/api/Dockerfile (menggantikan .dockerignore root)
+**/node_modules
+**/dist
+**/test
+.git
+.github
+**/.env*
+!**/.env.example
+plans
+bruno
+docs
+output
+scripts
+.playwright-cli
+**/*.md

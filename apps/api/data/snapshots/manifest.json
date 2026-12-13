@@ -1,0 +1,84 @@
+{
+  "fetchedAt": "2026-12-13T13:39:49.184Z",
+  "source": "MAGMA Indonesia, PVMBG",
+  "calls": 12,
+  "entries": [
+    {
+      "endpoint": "/api/v2/volcano/list",
+      "params": null,
+      "file": "volcano-list.json",
+      "status": 200,
+      "fetchedAt": "2026-12-13T13:39:16.764Z"
+    },
+    {
+      "endpoint": "/api/v2/volcano/list/status",
+      "params": null,
+      "file": "volcano-status.json",
+      "status": 200,
+      "fetchedAt": "2026-12-13T13:39:19.977Z"
+    },
+    {
+      "endpoint": "/api/v2/geohazard-dashboard/gunung-api",
+      "params": null,
+      "file": "dashboard-gunung-api.json",
+      "status": 200,
+      "fetchedAt": "2026-12-13T13:39:23.191Z"
+    },
+    {
+      "endpoint": "/api/v2/geohazard-dashboard/rektek",
+      "params": null,
+      "file": "dashboard-rektek.json",
+      "status": 200,
+      "fetchedAt": "2026-12-13T13:39:26.414Z"
+    },
+    {
+      "endpoint": "/api/v2/geohazard-dashboard/statistics",
+      "params": null,
+      "file": "dashboard-statistics.json",
+      "status": 200,
+      "fetchedAt": "2026-12-13T13:39:29.629Z"
+    },
+    {
+      "endpoint": "/api/v2/volcano/var",
+      "params": null,
+      "file": "var.json",
+      "status": 200,
+      "fetchedAt": "2026-12-13T13:39:32.873Z"
+    },
+    {
+      "endpoint": "/api/v2/volcano/var/MER",
+      "params": null,
+      "file": "var-MER.json",
+      "status": 200,
+      "fetchedAt": "2026-12-13T13:39:36.311Z"
+    },
+    {
+      "endpoint": "/api/v2/volcano/vona/latest",
+      "params": null,
+      "file": "vona-latest.json",
+      "status": 200,
+      "fetchedAt": "2026-12-13T13:39:39.526Z"
+    },
+    {
+      "endpoint": "/api/v2/volcano/ven/latest",
+      "params": null,
+      "file": "ven-latest.json",
+      "status": 200,
+      "fetchedAt": "2026-12-13T13:39:42.747Z"
+    },
+    {
+      "endpoint": "/api/public/cap/feed",
+      "params": null,
+      "file": "cap-feed.xml",
+      "status": 200,
+      "fetchedAt": "2026-12-13T13:39:45.971Z"
+    },
+    {
+      "endpoint": "/api/public/geohazard/my-location",
+      "params": "lat=-7.542&lng=110.446",
+      "file": "my-location-MER.json",
+      "status": 200,
+      "fetchedAt": "2026-12-13T13:39:49.184Z"
+    }
+  ]
+}
