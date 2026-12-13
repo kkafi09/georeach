@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+.git
+.github
+.env*
+!.env.example
+plans
+bruno
+docs
+output
+.playwright-cli
+*.md
+!apps/web/**/*.md

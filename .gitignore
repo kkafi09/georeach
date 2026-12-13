@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env*
+!.env.example
+output/
+.playwright-cli/
+
+# dokumen kerja lokal
+/docs/kerja/
+/scripts/snapshot/
