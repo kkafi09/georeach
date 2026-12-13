@@ -1,0 +1,1101 @@
+[
+  {
+    "name": "@babel/runtime",
+    "version": "7.29.19",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@babel/runtime/v/7.29.19"
+  },
+  {
+    "name": "@date-fns/tz",
+    "version": "1.5.0",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@date-fns/tz/v/1.5.0"
+  },
+  {
+    "name": "@floating-ui/core",
+    "version": "1.8.0",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@floating-ui/core/v/1.8.0"
+  },
+  {
+    "name": "@floating-ui/dom",
+    "version": "1.8.0",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@floating-ui/dom/v/1.8.0"
+  },
+  {
+    "name": "@floating-ui/react-dom",
+    "version": "2.1.9",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@floating-ui/react-dom/v/2.1.9"
+  },
+  {
+    "name": "@floating-ui/utils",
+    "version": "0.2.12",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@floating-ui/utils/v/0.2.12"
+  },
+  {
+    "name": "@fontsource-variable/plus-jakarta-sans",
+    "version": "5.3.1",
+    "license": "OFL-1.1",
+    "scope": "Aplikasi",
+    "url": "https://www.npmjs.com/package/@fontsource-variable/plus-jakarta-sans/v/5.3.1"
+  },
+  {
+    "name": "@radix-ui/react-accessible-icon",
+    "version": "1.2.3",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-accessible-icon/v/1.2.3"
+  },
+  {
+    "name": "@radix-ui/react-accordion",
+    "version": "1.3.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-accordion/v/1.3.4"
+  },
+  {
+    "name": "@radix-ui/react-alert-dialog",
+    "version": "1.2.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-alert-dialog/v/1.2.4"
+  },
+  {
+    "name": "@radix-ui/react-arrow",
+    "version": "1.1.20",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-arrow/v/1.1.20"
+  },
+  {
+    "name": "@radix-ui/react-aspect-ratio",
+    "version": "1.2.3",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-aspect-ratio/v/1.2.3"
+  },
+  {
+    "name": "@radix-ui/react-avatar",
+    "version": "1.3.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-avatar/v/1.3.4"
+  },
+  {
+    "name": "@radix-ui/react-checkbox",
+    "version": "1.4.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-checkbox/v/1.4.4"
+  },
+  {
+    "name": "@radix-ui/react-collapsible",
+    "version": "1.2.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-collapsible/v/1.2.4"
+  },
+  {
+    "name": "@radix-ui/react-collection",
+    "version": "1.2.3",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-collection/v/1.2.3"
+  },
+  {
+    "name": "@radix-ui/react-compose-refs",
+    "version": "1.1.7",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-compose-refs/v/1.1.7"
+  },
+  {
+    "name": "@radix-ui/react-context",
+    "version": "1.3.2",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-context/v/1.3.2"
+  },
+  {
+    "name": "@radix-ui/react-context-menu",
+    "version": "2.4.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-context-menu/v/2.4.4"
+  },
+  {
+    "name": "@radix-ui/react-dialog",
+    "version": "1.3.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-dialog/v/1.3.4"
+  },
+  {
+    "name": "@radix-ui/react-direction",
+    "version": "1.2.2",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-direction/v/1.2.2"
+  },
+  {
+    "name": "@radix-ui/react-dismissable-layer",
+    "version": "1.2.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-dismissable-layer/v/1.2.4"
+  },
+  {
+    "name": "@radix-ui/react-dropdown-menu",
+    "version": "2.2.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-dropdown-menu/v/2.2.4"
+  },
+  {
+    "name": "@radix-ui/react-focus-guards",
+    "version": "1.2.2",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-focus-guards/v/1.2.2"
+  },
+  {
+    "name": "@radix-ui/react-focus-scope",
+    "version": "1.3.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-focus-scope/v/1.3.4"
+  },
+  {
+    "name": "@radix-ui/react-form",
+    "version": "0.3.3",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-form/v/0.3.3"
+  },
+  {
+    "name": "@radix-ui/react-hover-card",
+    "version": "1.2.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-hover-card/v/1.2.4"
+  },
+  {
+    "name": "@radix-ui/react-id",
+    "version": "1.1.6",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-id/v/1.1.6"
+  },
+  {
+    "name": "@radix-ui/react-label",
+    "version": "2.1.20",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-label/v/2.1.20"
+  },
+  {
+    "name": "@radix-ui/react-menu",
+    "version": "2.2.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-menu/v/2.2.4"
+  },
+  {
+    "name": "@radix-ui/react-menubar",
+    "version": "1.2.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-menubar/v/1.2.4"
+  },
+  {
+    "name": "@radix-ui/react-navigation-menu",
+    "version": "1.4.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-navigation-menu/v/1.4.4"
+  },
+  {
+    "name": "@radix-ui/react-one-time-password-field",
+    "version": "0.2.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-one-time-password-field/v/0.2.4"
+  },
+  {
+    "name": "@radix-ui/react-password-toggle-field",
+    "version": "0.2.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-password-toggle-field/v/0.2.4"
+  },
+  {
+    "name": "@radix-ui/react-popover",
+    "version": "1.3.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-popover/v/1.3.4"
+  },
+  {
+    "name": "@radix-ui/react-popper",
+    "version": "1.4.3",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-popper/v/1.4.3"
+  },
+  {
+    "name": "@radix-ui/react-portal",
+    "version": "1.2.3",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-portal/v/1.2.3"
+  },
+  {
+    "name": "@radix-ui/react-presence",
+    "version": "1.1.13",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-presence/v/1.1.13"
+  },
+  {
+    "name": "@radix-ui/react-primitive",
+    "version": "2.2.3",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-primitive/v/2.2.3"
+  },
+  {
+    "name": "@radix-ui/react-progress",
+    "version": "1.2.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-progress/v/1.2.4"
+  },
+  {
+    "name": "@radix-ui/react-radio-group",
+    "version": "1.5.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-radio-group/v/1.5.4"
+  },
+  {
+    "name": "@radix-ui/react-roving-focus",
+    "version": "1.2.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-roving-focus/v/1.2.4"
+  },
+  {
+    "name": "@radix-ui/react-scroll-area",
+    "version": "1.4.3",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-scroll-area/v/1.4.3"
+  },
+  {
+    "name": "@radix-ui/react-select",
+    "version": "2.4.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-select/v/2.4.4"
+  },
+  {
+    "name": "@radix-ui/react-separator",
+    "version": "1.2.3",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-separator/v/1.2.3"
+  },
+  {
+    "name": "@radix-ui/react-slider",
+    "version": "1.6.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-slider/v/1.6.4"
+  },
+  {
+    "name": "@radix-ui/react-slot",
+    "version": "1.5.3",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-slot/v/1.5.3"
+  },
+  {
+    "name": "@radix-ui/react-switch",
+    "version": "1.4.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-switch/v/1.4.4"
+  },
+  {
+    "name": "@radix-ui/react-tabs",
+    "version": "1.2.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-tabs/v/1.2.4"
+  },
+  {
+    "name": "@radix-ui/react-toast",
+    "version": "1.3.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-toast/v/1.3.4"
+  },
+  {
+    "name": "@radix-ui/react-toggle",
+    "version": "1.2.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-toggle/v/1.2.4"
+  },
+  {
+    "name": "@radix-ui/react-toggle-group",
+    "version": "1.2.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-toggle-group/v/1.2.4"
+  },
+  {
+    "name": "@radix-ui/react-toolbar",
+    "version": "1.2.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-toolbar/v/1.2.4"
+  },
+  {
+    "name": "@radix-ui/react-tooltip",
+    "version": "1.4.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-tooltip/v/1.4.4"
+  },
+  {
+    "name": "@radix-ui/react-use-callback-ref",
+    "version": "1.1.7",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-use-callback-ref/v/1.1.7"
+  },
+  {
+    "name": "@radix-ui/react-use-controllable-state",
+    "version": "1.3.3",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-use-controllable-state/v/1.3.3"
+  },
+  {
+    "name": "@radix-ui/react-use-effect-event",
+    "version": "0.0.7",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-use-effect-event/v/0.0.7"
+  },
+  {
+    "name": "@radix-ui/react-use-escape-keydown",
+    "version": "1.1.8",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-use-escape-keydown/v/1.1.8"
+  },
+  {
+    "name": "@radix-ui/react-use-is-hydrated",
+    "version": "0.1.5",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-use-is-hydrated/v/0.1.5"
+  },
+  {
+    "name": "@radix-ui/react-use-layout-effect",
+    "version": "1.1.6",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-use-layout-effect/v/1.1.6"
+  },
+  {
+    "name": "@radix-ui/react-use-previous",
+    "version": "1.1.6",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-use-previous/v/1.1.6"
+  },
+  {
+    "name": "@radix-ui/react-use-size",
+    "version": "1.1.7",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-use-size/v/1.1.7"
+  },
+  {
+    "name": "@radix-ui/react-visually-hidden",
+    "version": "1.2.16",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/react-visually-hidden/v/1.2.16"
+  },
+  {
+    "name": "@radix-ui/utils",
+    "version": "0.0.5",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@radix-ui/utils/v/0.0.5"
+  },
+  {
+    "name": "@reduxjs/toolkit",
+    "version": "2.16.0",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@reduxjs/toolkit/v/2.16.0"
+  },
+  {
+    "name": "@standard-schema/spec",
+    "version": "1.1.0",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@standard-schema/spec/v/1.1.0"
+  },
+  {
+    "name": "@standard-schema/utils",
+    "version": "0.3.0",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@standard-schema/utils/v/0.3.0"
+  },
+  {
+    "name": "@tabby_ai/hijri-converter",
+    "version": "1.0.5",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@tabby_ai/hijri-converter/v/1.0.5"
+  },
+  {
+    "name": "@tailwindcss/vite",
+    "version": "4.3.5",
+    "license": "MIT",
+    "scope": "Pengembangan",
+    "url": "https://www.npmjs.com/package/@tailwindcss/vite/v/4.3.5"
+  },
+  {
+    "name": "@tanstack/query-core",
+    "version": "5.108.7",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@tanstack/query-core/v/5.108.7"
+  },
+  {
+    "name": "@tanstack/react-query",
+    "version": "5.108.7",
+    "license": "MIT",
+    "scope": "Aplikasi",
+    "url": "https://www.npmjs.com/package/@tanstack/react-query/v/5.108.7"
+  },
+  {
+    "name": "@types/d3-array",
+    "version": "3.2.2",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@types/d3-array/v/3.2.2"
+  },
+  {
+    "name": "@types/d3-color",
+    "version": "3.1.3",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@types/d3-color/v/3.1.3"
+  },
+  {
+    "name": "@types/d3-ease",
+    "version": "3.0.2",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@types/d3-ease/v/3.0.2"
+  },
+  {
+    "name": "@types/d3-interpolate",
+    "version": "3.0.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@types/d3-interpolate/v/3.0.4"
+  },
+  {
+    "name": "@types/d3-path",
+    "version": "3.1.1",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@types/d3-path/v/3.1.1"
+  },
+  {
+    "name": "@types/d3-scale",
+    "version": "4.0.9",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@types/d3-scale/v/4.0.9"
+  },
+  {
+    "name": "@types/d3-shape",
+    "version": "3.2.0",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@types/d3-shape/v/3.2.0"
+  },
+  {
+    "name": "@types/d3-time",
+    "version": "3.0.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@types/d3-time/v/3.0.4"
+  },
+  {
+    "name": "@types/d3-timer",
+    "version": "3.0.2",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@types/d3-timer/v/3.0.2"
+  },
+  {
+    "name": "@types/leaflet",
+    "version": "1.9.23",
+    "license": "MIT",
+    "scope": "Pengembangan",
+    "url": "https://www.npmjs.com/package/@types/leaflet/v/1.9.23"
+  },
+  {
+    "name": "@types/leaflet.markercluster",
+    "version": "1.5.6",
+    "license": "MIT",
+    "scope": "Pengembangan",
+    "url": "https://www.npmjs.com/package/@types/leaflet.markercluster/v/1.5.6"
+  },
+  {
+    "name": "@types/node",
+    "version": "26.6.12",
+    "license": "MIT",
+    "scope": "Pengembangan",
+    "url": "https://www.npmjs.com/package/@types/node/v/26.6.12"
+  },
+  {
+    "name": "@types/react",
+    "version": "19.3.3",
+    "license": "MIT",
+    "scope": "Pengembangan",
+    "url": "https://www.npmjs.com/package/@types/react/v/19.3.3"
+  },
+  {
+    "name": "@types/react-dom",
+    "version": "19.3.0",
+    "license": "MIT",
+    "scope": "Pengembangan",
+    "url": "https://www.npmjs.com/package/@types/react-dom/v/19.3.0"
+  },
+  {
+    "name": "@types/react-leaflet",
+    "version": "2.8.3",
+    "license": "MIT",
+    "scope": "Pengembangan",
+    "url": "https://www.npmjs.com/package/@types/react-leaflet/v/2.8.3"
+  },
+  {
+    "name": "@types/use-sync-external-store",
+    "version": "0.0.6",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/@types/use-sync-external-store/v/0.0.6"
+  },
+  {
+    "name": "@vitejs/plugin-react",
+    "version": "6.3.1",
+    "license": "MIT",
+    "scope": "Pengembangan",
+    "url": "https://www.npmjs.com/package/@vitejs/plugin-react/v/6.3.1"
+  },
+  {
+    "name": "class-variance-authority",
+    "version": "0.7.1",
+    "license": "Apache-2.0",
+    "scope": "Aplikasi",
+    "url": "https://www.npmjs.com/package/class-variance-authority/v/0.7.1"
+  },
+  {
+    "name": "clsx",
+    "version": "2.1.1",
+    "license": "MIT",
+    "scope": "Aplikasi",
+    "url": "https://www.npmjs.com/package/clsx/v/2.1.1"
+  },
+  {
+    "name": "cmdk",
+    "version": "1.1.1",
+    "license": "MIT",
+    "scope": "Aplikasi",
+    "url": "https://www.npmjs.com/package/cmdk/v/1.1.1"
+  },
+  {
+    "name": "cookie",
+    "version": "1.1.1",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/cookie/v/1.1.1"
+  },
+  {
+    "name": "d3-array",
+    "version": "3.2.5",
+    "license": "ISC",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/d3-array/v/3.2.5"
+  },
+  {
+    "name": "d3-color",
+    "version": "3.1.1",
+    "license": "ISC",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/d3-color/v/3.1.1"
+  },
+  {
+    "name": "d3-ease",
+    "version": "3.0.2",
+    "license": "BSD-3-Clause",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/d3-ease/v/3.0.2"
+  },
+  {
+    "name": "d3-format",
+    "version": "3.1.3",
+    "license": "ISC",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/d3-format/v/3.1.3"
+  },
+  {
+    "name": "d3-interpolate",
+    "version": "3.0.2",
+    "license": "ISC",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/d3-interpolate/v/3.0.2"
+  },
+  {
+    "name": "d3-path",
+    "version": "3.1.1",
+    "license": "ISC",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/d3-path/v/3.1.1"
+  },
+  {
+    "name": "d3-scale",
+    "version": "4.0.3",
+    "license": "ISC",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/d3-scale/v/4.0.3"
+  },
+  {
+    "name": "d3-shape",
+    "version": "3.2.1",
+    "license": "ISC",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/d3-shape/v/3.2.1"
+  },
+  {
+    "name": "d3-time",
+    "version": "3.1.1",
+    "license": "ISC",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/d3-time/v/3.1.1"
+  },
+  {
+    "name": "d3-time-format",
+    "version": "4.1.1",
+    "license": "ISC",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/d3-time-format/v/4.1.1"
+  },
+  {
+    "name": "d3-timer",
+    "version": "3.0.2",
+    "license": "ISC",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/d3-timer/v/3.0.2"
+  },
+  {
+    "name": "date-fns",
+    "version": "4.4.0",
+    "license": "MIT",
+    "scope": "Aplikasi",
+    "url": "https://www.npmjs.com/package/date-fns/v/4.4.0"
+  },
+  {
+    "name": "date-fns-jalali",
+    "version": "4.1.0-0",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/date-fns-jalali/v/4.1.0-0"
+  },
+  {
+    "name": "decimal.js-light",
+    "version": "2.5.1",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/decimal.js-light/v/2.5.1"
+  },
+  {
+    "name": "detect-node-es",
+    "version": "1.1.0",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/detect-node-es/v/1.1.0"
+  },
+  {
+    "name": "es-toolkit",
+    "version": "1.54.0",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/es-toolkit/v/1.54.0"
+  },
+  {
+    "name": "eventemitter3",
+    "version": "5.0.4",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/eventemitter3/v/5.0.4"
+  },
+  {
+    "name": "fast-deep-equal",
+    "version": "3.1.3",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/fast-deep-equal/v/3.1.3"
+  },
+  {
+    "name": "framer-motion",
+    "version": "15.0.2",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/framer-motion/v/15.0.2"
+  },
+  {
+    "name": "get-nonce",
+    "version": "1.0.1",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/get-nonce/v/1.0.1"
+  },
+  {
+    "name": "hoist-non-react-statics",
+    "version": "3.3.2",
+    "license": "BSD-3-Clause",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/hoist-non-react-statics/v/3.3.2"
+  },
+  {
+    "name": "immer",
+    "version": "11.2.14",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/immer/v/11.2.14"
+  },
+  {
+    "name": "internmap",
+    "version": "2.0.3",
+    "license": "ISC",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/internmap/v/2.0.3"
+  },
+  {
+    "name": "js-tokens",
+    "version": "4.0.0",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/js-tokens/v/4.0.0"
+  },
+  {
+    "name": "leaflet",
+    "version": "1.9.4",
+    "license": "BSD-2-Clause",
+    "scope": "Aplikasi",
+    "url": "https://www.npmjs.com/package/leaflet/v/1.9.4"
+  },
+  {
+    "name": "leaflet.markercluster",
+    "version": "1.5.3",
+    "license": "MIT",
+    "scope": "Aplikasi",
+    "url": "https://www.npmjs.com/package/leaflet.markercluster/v/1.5.3"
+  },
+  {
+    "name": "loose-envify",
+    "version": "1.4.0",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/loose-envify/v/1.4.0"
+  },
+  {
+    "name": "lucide-react",
+    "version": "1.91.0",
+    "license": "ISC",
+    "scope": "Aplikasi",
+    "url": "https://www.npmjs.com/package/lucide-react/v/1.91.0"
+  },
+  {
+    "name": "motion",
+    "version": "15.0.2",
+    "license": "MIT",
+    "scope": "Aplikasi",
+    "url": "https://www.npmjs.com/package/motion/v/15.0.2"
+  },
+  {
+    "name": "motion-dom",
+    "version": "15.0.2",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/motion-dom/v/15.0.2"
+  },
+  {
+    "name": "motion-utils",
+    "version": "15.0.0",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/motion-utils/v/15.0.0"
+  },
+  {
+    "name": "prettier",
+    "version": "3.10.2",
+    "license": "MIT",
+    "scope": "Pengembangan",
+    "url": "https://www.npmjs.com/package/prettier/v/3.10.2"
+  },
+  {
+    "name": "radix-ui",
+    "version": "1.8.4",
+    "license": "MIT",
+    "scope": "Aplikasi",
+    "url": "https://www.npmjs.com/package/radix-ui/v/1.8.4"
+  },
+  {
+    "name": "react",
+    "version": "19.3.1",
+    "license": "MIT",
+    "scope": "Aplikasi",
+    "url": "https://www.npmjs.com/package/react/v/19.3.1"
+  },
+  {
+    "name": "react-day-picker",
+    "version": "9.14.0",
+    "license": "MIT",
+    "scope": "Aplikasi",
+    "url": "https://www.npmjs.com/package/react-day-picker/v/9.14.0"
+  },
+  {
+    "name": "react-dom",
+    "version": "19.3.1",
+    "license": "MIT",
+    "scope": "Aplikasi",
+    "url": "https://www.npmjs.com/package/react-dom/v/19.3.1"
+  },
+  {
+    "name": "react-is",
+    "version": "16.13.1",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/react-is/v/16.13.1"
+  },
+  {
+    "name": "react-leaflet",
+    "version": "2.8.0",
+    "license": "MIT",
+    "scope": "Aplikasi",
+    "url": "https://www.npmjs.com/package/react-leaflet/v/2.8.0"
+  },
+  {
+    "name": "react-redux",
+    "version": "9.3.1",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/react-redux/v/9.3.1"
+  },
+  {
+    "name": "react-remove-scroll",
+    "version": "2.7.2",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/react-remove-scroll/v/2.7.2"
+  },
+  {
+    "name": "react-remove-scroll-bar",
+    "version": "2.3.9",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/react-remove-scroll-bar/v/2.3.9"
+  },
+  {
+    "name": "react-router",
+    "version": "7.18.7",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/react-router/v/7.18.7"
+  },
+  {
+    "name": "react-router-dom",
+    "version": "7.18.7",
+    "license": "MIT",
+    "scope": "Aplikasi",
+    "url": "https://www.npmjs.com/package/react-router-dom/v/7.18.7"
+  },
+  {
+    "name": "react-style-singleton",
+    "version": "2.2.3",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/react-style-singleton/v/2.2.3"
+  },
+  {
+    "name": "recharts",
+    "version": "3.11.3",
+    "license": "MIT",
+    "scope": "Aplikasi",
+    "url": "https://www.npmjs.com/package/recharts/v/3.11.3"
+  },
+  {
+    "name": "redux",
+    "version": "5.0.1",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/redux/v/5.0.1"
+  },
+  {
+    "name": "redux-thunk",
+    "version": "3.1.0",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/redux-thunk/v/3.1.0"
+  },
+  {
+    "name": "reselect",
+    "version": "5.2.0",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/reselect/v/5.2.0"
+  },
+  {
+    "name": "scheduler",
+    "version": "0.28.0",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/scheduler/v/0.28.0"
+  },
+  {
+    "name": "set-cookie-parser",
+    "version": "2.7.3",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/set-cookie-parser/v/2.7.3"
+  },
+  {
+    "name": "sonner",
+    "version": "2.0.8",
+    "license": "MIT",
+    "scope": "Aplikasi",
+    "url": "https://www.npmjs.com/package/sonner/v/2.0.8"
+  },
+  {
+    "name": "tailwind-merge",
+    "version": "3.7.3",
+    "license": "MIT",
+    "scope": "Aplikasi",
+    "url": "https://www.npmjs.com/package/tailwind-merge/v/3.7.3"
+  },
+  {
+    "name": "tailwindcss",
+    "version": "4.3.5",
+    "license": "MIT",
+    "scope": "Pengembangan",
+    "url": "https://www.npmjs.com/package/tailwindcss/v/4.3.5"
+  },
+  {
+    "name": "tiny-invariant",
+    "version": "1.3.3",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/tiny-invariant/v/1.3.3"
+  },
+  {
+    "name": "tslib",
+    "version": "2.9.1",
+    "license": "0BSD",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/tslib/v/2.9.1"
+  },
+  {
+    "name": "tw-animate-css",
+    "version": "1.4.0",
+    "license": "MIT",
+    "scope": "Aplikasi",
+    "url": "https://www.npmjs.com/package/tw-animate-css/v/1.4.0"
+  },
+  {
+    "name": "typescript",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "scope": "Pengembangan",
+    "url": "https://www.npmjs.com/package/typescript/v/7.0.2"
+  },
+  {
+    "name": "use-callback-ref",
+    "version": "1.3.3",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/use-callback-ref/v/1.3.3"
+  },
+  {
+    "name": "use-sidecar",
+    "version": "1.1.3",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/use-sidecar/v/1.1.3"
+  },
+  {
+    "name": "use-sync-external-store",
+    "version": "1.7.0",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/use-sync-external-store/v/1.7.0"
+  },
+  {
+    "name": "victory-vendor",
+    "version": "38.2.0",
+    "license": "MIT AND ISC AND BSD-3-Clause",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/victory-vendor/v/38.2.0"
+  },
+  {
+    "name": "vite",
+    "version": "8.4.2",
+    "license": "MIT",
+    "scope": "Pengembangan",
+    "url": "https://www.npmjs.com/package/vite/v/8.4.2"
+  },
+  {
+    "name": "warning",
+    "version": "4.0.3",
+    "license": "MIT",
+    "scope": "Turunan",
+    "url": "https://www.npmjs.com/package/warning/v/4.0.3"
+  },
+  {
+    "name": "shadcn/ui",
+    "version": "New York v4",
+    "license": "MIT",
+    "scope": "Aplikasi",
+    "url": "https://github.com/shadcn-ui/ui"
+  },
+  {
+    "name": "© OpenStreetMap contributors",
+    "version": "Tile standar",
+    "license": "ODbL 1.0 (data)",
+    "scope": "Peta",
+    "url": "https://www.openstreetmap.org/copyright"
+  }
+]

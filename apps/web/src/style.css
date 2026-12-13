@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/plus-jakarta-sans";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+ --font-sans:"Plus Jakarta Sans Variable",sans-serif;
+ --radius-lg: .72rem;
+ --radius-xl: 1rem;
+ --color-background:var(--bg);--color-foreground:var(--ink);
+ --color-card:var(--bg);--color-card-foreground:var(--ink);
+ --color-popover:var(--bg);--color-popover-foreground:var(--ink);
+ --color-primary:#c73d15;--color-primary-foreground:#fff;
+ --color-muted:var(--soft);--color-muted-foreground:var(--sub);
+ --color-accent:var(--soft);--color-accent-foreground:var(--ink);
+ --color-secondary:var(--soft);--color-secondary-foreground:var(--ink);
+ --color-border:var(--line);--color-input:var(--line);--color-ring:#ea5727;--color-destructive:#c53030;
+ --color-signal:var(--teal);--color-magma:var(--fire);
+}
+:root{--bg:#fff;--ink:#18253a;--soft:#f3f6fa;--sub:#51627a;--line:#dfe5ed;--teal:#08726c;--fire:#bf3b14}
+.dark{--bg:#111c2e;--ink:#f3f6fc;--soft:#1c2a40;--sub:#adbed5;--line:#304058;--teal:#5eead4;--fire:#ff936d;color-scheme:dark}
+@layer base{
+ *{@apply border-border outline-ring/50}
+ body{@apply bg-muted text-foreground text-sm antialiased}
+ *{scrollbar-width:none;-ms-overflow-style:none}
+ *::-webkit-scrollbar{display:none}
+ button,a,[role=button]{cursor:pointer}
+ button:disabled{cursor:default}
+ h1{@apply text-2xl sm:text-3xl font-bold tracking-tight}
+ h2,h3{@apply text-base font-bold tracking-tight}
+ p{@apply leading-relaxed}
+ svg{flex-shrink:0}
+ :focus-visible{outline:2px solid var(--fire);outline-offset:3px}
+}
+@layer components{
+ .row{@apply flex items-center flex-wrap gap-2}
+ .between{@apply flex items-center justify-between flex-wrap gap-3}
+ .stack{@apply flex min-w-0 flex-col gap-5}
+ .sub{@apply text-muted-foreground text-xs leading-relaxed}
+ .eyebrow{@apply text-[10px] tracking-[.14em] uppercase font-bold text-muted-foreground}
+ .navlink{@apply flex gap-3 items-center h-9 rounded-lg px-3 text-[13px] font-medium text-muted-foreground hover:bg-background/80}
+ .navlink.active{@apply bg-background text-foreground font-bold ring-1 ring-border shadow-xs}
+ .navlink.active svg{@apply text-magma}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.geo .leaflet-container{background-color:#172639;font-family:inherit}
+.geo .osm{filter:invert(100%) hue-rotate(165deg) brightness(.88) saturate(.65) contrast(.92)}
+.geo .leaflet-popup-content-wrapper,.geo .leaflet-popup-tip{background:var(--bg);color:var(--ink)}
+.geo .leaflet-popup-content{margin:0;max-height:65vh;overflow:auto}
+.geo .leaflet-popup-content a{color:inherit}
+.geo .leaflet-popup-content [data-variant=default]{color:white}
+.geo .leaflet-control-attribution{font-size:10px;background:#fff;color:#172639}
+.geo .leaflet-control-attribution a{color:#175466}
+.pin span,.cluster{box-sizing:border-box;display:grid;place-items:center;width:100%;height:100%;color:white;line-height:1;border-radius:100%;border:2px solid #fff;box-shadow:0 0 0 6px #ffffff24;font-weight:800}
+.cluster{background:#0c6368}
+.pin span:before{content:'';position:absolute;inset:0;border-radius:100%;border:2px solid currentColor;animation:echo 2.8s infinite}
+@keyframes echo{to{transform:scale(2);opacity:0}}
+.tower{background:#475569;color:white;border-radius:6px;display:grid;place-items:center;font-size:11px;border:1px solid white}
+/* leaflet.css sets .leaflet-marker-icon to display:block */
+.leaflet-marker-icon.tower{display:grid}
+.tower.on{background:#06726c}
+.tower.playing:after,.tower.playing:before{content:'';width:35px;height:35px;border:2px solid #5eead4;border-radius:50%;position:absolute;animation:signal 1.65s ease-out infinite}
+.tower.playing:after{animation-delay:.6s}
+@keyframes signal{from{transform:scale(.4)}to{transform:scale(4);opacity:0}}
+.hero{background:radial-gradient(ellipse at 80% 40%,#134451,transparent 57%),linear-gradient(140deg,#0b192d,#192e46)}
+.hero-copy{background:linear-gradient(90deg,#0d1c32 4%,#0d1c32ed 34%,transparent 69%)}
+.wave{animation:ripple 4.5s linear infinite}
+@keyframes ripple{from{transform:scale(.55);opacity:.95}to{transform:scale(4.6);opacity:0}}
+@media(max-width:767px){.hero-copy{background:linear-gradient(90deg,#0d1c32ef,#0d1c3238)}}
+@media(prefers-reduced-motion:reduce){.wave{opacity:.3}}
+[data-slot=table-container]{
+ background:linear-gradient(to right,var(--bg) 40%,transparent) left center/32px 100% local,
+ linear-gradient(to left,var(--bg) 40%,transparent) right center/32px 100% local,
+ radial-gradient(farthest-side at left, #64748b47, transparent) left center/13px 100% scroll,
+ radial-gradient(farthest-side at right, #64748b47, transparent) right center/13px 100% scroll;
+ background-repeat:no-repeat
+}
+.edge-y,[data-slot=sheet-content],[data-slot=command-list]{
+ --edge:var(--bg);
+ background-image:linear-gradient(var(--edge) 35%,transparent),linear-gradient(transparent,var(--edge) 65%),radial-gradient(farthest-side at top,#64748b40,transparent),radial-gradient(farthest-side at bottom,#64748b40,transparent);
+ background-position:top,bottom,top,bottom;
+ background-size:100% 32px,100% 32px,100% 12px,100% 12px;
+ background-attachment:local,local,scroll,scroll;
+ background-repeat:no-repeat
+}
+.edge-y.nav-scroll{--edge:var(--soft)}
