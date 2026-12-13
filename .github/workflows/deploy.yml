@@ -1,0 +1,168 @@
+name: deploy
+
+on:
+  push:
+    branches: [dev, main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BUN_VERSION: "1.4.5"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - uses: astral-sh/setup-uv@v6
+      - run: bun install --frozen-lockfile
+      - name: lint
+        working-directory: apps/web
+        run: bun run lint
+      - name: typecheck
+        working-directory: apps/web
+        run: bun run typecheck
+      - name: test
+        working-directory: apps/web
+        run: bun run test:cap
+      - name: test readiness
+        working-directory: apps/web
+        run: bun run test:readiness
+      - name: test facts
+        working-directory: apps/web
+        run: bun run test:facts
+      - name: test alert
+        working-directory: apps/web
+        run: bun run test:alert
+      - name: typecheck api
+        working-directory: apps/api
+        run: bun run typecheck
+      - name: test api
+        working-directory: apps/api
+        run: bun test
+      # satu bun.lock di akar mencakup web dan api; build gagal pada temuan high/critical
+      - name: dependency audit
+        shell: bash
+        run: |
+          set -o pipefail
+          bun audit 2>&1 | tee dependency-audit.txt || echo "::warning ::bun audit menemukan advisori, lihat artefak dependency-audit"
+          bun audit --audit-level=high
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-audit
+          path: dependency-audit.txt
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    outputs:
+      env_name: ${{ steps.cfg.outputs.env_name }}
+      tag: ${{ steps.cfg.outputs.tag }}
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [frontend, backend]
+    steps:
+      - uses: actions/checkout@v4
+      - name: environment
+        id: cfg
+        run: |
+          if [ "${GITHUB_REF_NAME}" = "main" ]; then
+            echo "env_name=production" >> "$GITHUB_OUTPUT"
+            echo "tag=latest" >> "$GITHUB_OUTPUT"
+            echo "sha_tag=prod-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          else
+            echo "env_name=development" >> "$GITHUB_OUTPUT"
+            echo "tag=dev" >> "$GITHUB_OUTPUT"
+            echo "sha_tag=dev-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: detect dockerfile
+        id: detect
+        run: |
+          case "${{ matrix.service }}" in
+            frontend) f=apps/web/Dockerfile ;;
+            backend) f=apps/api/Dockerfile ;;
+          esac
+          if [ -f "$f" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+            echo "file=$f" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::warning ::$f belum ada, image ${{ matrix.service }} dilewati"
+          fi
+      - uses: docker/setup-buildx-action@v3
+        if: steps.detect.outputs.present == 'true'
+      - uses: docker/login-action@v3
+        if: steps.detect.outputs.present == 'true'
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        if: steps.detect.outputs.present == 'true'
+        with:
+          context: .
+          file: ${{ steps.detect.outputs.file }}
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/georeach-${{ matrix.service }}:${{ steps.cfg.outputs.tag }}
+            ${{ secrets.DOCKERHUB_USERNAME }}/georeach-${{ matrix.service }}:${{ steps.cfg.outputs.sha_tag }}
+          cache-from: type=gha,scope=${{ matrix.service }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.service }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      ENV_NAME: ${{ needs.build.outputs.env_name }}
+      DEV_BE: ${{ secrets.COOLIFY_DEV_BE_WEBHOOK_URL }}
+      DEV_FE: ${{ secrets.COOLIFY_DEV_FE_WEBHOOK_URL }}
+      DEV_TOKEN: ${{ secrets.COOLIFY_DEV_API_TOKEN }}
+      PROD_BE: ${{ secrets.COOLIFY_PROD_BE_WEBHOOK_URL }}
+      PROD_FE: ${{ secrets.COOLIFY_PROD_FE_WEBHOOK_URL }}
+      PROD_TOKEN: ${{ secrets.COOLIFY_PROD_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: trigger coolify (backend first, then frontend)
+        run: |
+          if [ "$ENV_NAME" = "production" ]; then BE="$PROD_BE"; FE="$PROD_FE"; TOKEN="$PROD_TOKEN"; else BE="$DEV_BE"; FE="$DEV_FE"; TOKEN="$DEV_TOKEN"; fi
+          trigger() {
+            [ -z "$2" ] && { echo "::warning ::webhook $1 belum diset, dilewati"; return 0; }
+            [ -z "$TOKEN" ] && { echo "::warning ::token coolify belum diset"; return 0; }
+            out=$(curl -s -w "\n%{http_code}" -X POST "$2" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json")
+            code=$(echo "$out" | tail -n1)
+            if [ "$code" -ge 200 ] && [ "$code" -lt 300 ]; then echo "$1: deploy dijadwalkan (HTTP $code)"; else echo "::error ::$1 gagal HTTP $code"; exit 1; fi
+          }
+          if [ -f apps/api/Dockerfile ]; then trigger backend "$BE"; else echo "backend dilewati (apps/api/Dockerfile belum ada)"; fi
+          trigger frontend "$FE"
+      - name: smoke test
+        env:
+          FE_URL_DEV: https://georeach.kafi.gg
+          FE_URL_PROD: ${{ vars.FE_URL_PROD }}
+        run: |
+          URL="$FE_URL_DEV"; [ "$ENV_NAME" = "production" ] && URL="$FE_URL_PROD"
+          [ -z "$URL" ] && { echo "::warning ::url smoke test kosong, dilewati"; exit 0; }
+          for i in $(seq 1 12); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -m 10 "$URL/" || true)
+            echo "percobaan $i: HTTP $code"
+            if [ "$code" = "200" ]; then
+              if [ -f apps/api/Dockerfile ]; then
+                st=$(curl -s -m 10 "$URL/api/status" || true)
+                echo "api status: $st"
+                echo "$st" | grep -q '"ok":true' || { echo "::error ::/api/status tidak sehat"; exit 1; }
+                echo "$st" | grep -q '"mode":"live"' && echo "::warning ::backend berjalan di mode live"
+              fi
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error ::$URL tidak sehat setelah deploy"; exit 1
