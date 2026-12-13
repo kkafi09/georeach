@@ -1,0 +1,35 @@
+meta {
+  name: Statistics
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{url}}/api/v2/geohazard-dashboard/statistics
+  body: none
+  auth: inherit
+}
+
+params:query {
+  period: 1
+}
+
+docs {
+  This endpoint is used to get the number of reports (VAR, VEN, VONA) published in the last N days.
+  
+  #### Parameters
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | period | Number of days to look back (today counts as day 1) | `int`, optional, default `1`, minimum `1` |
+  
+  #### Response
+  
+  The response is a plain JSON object with the three counts at the top level — **no** `success`/`data` wrapper.
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | var | Number of Volcano Activity Reports (VAR) published in the period | `int` |
+  | ven | Number of Volcano Eruption Notices (VEN) published in the period | `int` |
+  | vona | Number of VONAs published in the period | `int` |
+}

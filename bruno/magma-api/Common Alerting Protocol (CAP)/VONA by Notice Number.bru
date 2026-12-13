@@ -1,0 +1,21 @@
+meta {
+  name: VONA by Notice Number
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{url}}/api/public/cap/vona/:noticeNumber
+  body: none
+  auth: none
+}
+
+params:path {
+  noticeNumber: 
+}
+
+docs {
+  Shows VONA information by Notice Number, in Common Alerting Protocol (CAP) v1.2 XML format. Notice Number can be obtained from Feed.
+  
+  Response: XML (`application/xml`), not JSON — suited to standard CAP consumer systems (e.g. aviation warning systems). Immutable per notice, publicly cached for 6 hours.
+}

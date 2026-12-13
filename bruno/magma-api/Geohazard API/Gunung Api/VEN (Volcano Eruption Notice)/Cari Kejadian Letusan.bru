@@ -1,0 +1,34 @@
+meta {
+  name: Cari Kejadian Letusan
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{url}}/api/v2/volcano/ven/filter
+  body: none
+  auth: inherit
+}
+
+params:query {
+  code: KRA
+  start_date: 2026-07-01
+  end_date: 2026-07-13
+}
+
+docs {
+  This endpoint is used to search a volcano's eruption events (VEN) within a date range.
+  
+  Legacy path : /api/v1/home/gunung-api/informasi-letusan/filter
+  
+  #### Parameters
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | code | Volcano code | `string`, required |
+  | start\_date | Search start date | `date:YYYY-MM-DD`, optional — minimum `2015-05-01`, cannot be after today |
+  | end\_date | Search end date | `date:YYYY-MM-DD`, optional — must be ≥ start\_date, cannot be after today |
+  | page | Page number | `int`, optional, default `1` |
+  
+  Response has the same shape as **Daftar Kejadian Letusan**, wrapped in pagination.
+}

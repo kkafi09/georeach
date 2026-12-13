@@ -1,0 +1,60 @@
+meta {
+  name: Gempa by ID
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{url}}/api/v2/earthquake-tsunami/425e2970-1de8-4678-aeaa-f272f1b3d69d
+  body: none
+  auth: inherit
+}
+
+docs {
+  This endpoint is used to view an earthquake/tsunami study report's detail by report ID.
+  
+  * * *
+  
+  #### URL variable
+  
+  Example: `https://vsi.esdm.go.id/data/api/v2/earthquake-tsunami/{id}`
+  
+  `id` is the report ID (field `id` on **Daftar Kajian Gempa Bumi**), so the URL becomes: `https://vsi.esdm.go.id/data/api/v2/earthquake-tsunami/425e2970-1de8-4678-aeaa-f272f1b3d69d`
+  
+  Replace the ID at the end of this request's URL to look up another report.
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | id | Earthquake study ID | `string(uuid)` |
+  
+  Errors: `404` if `id` is not found.
+  
+  * * *
+  
+  ### Responses
+  
+  Fields inside `data` (same shape as one item in **Daftar Kajian Gempa Bumi**):
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | id | Report ID (UUID) | `string(uuid)` |
+  | judul | Earthquake/tsunami study title | `string` |
+  | deskripsi | Earthquake/tsunami study description (HTML) | `string` |
+  | rekomendasi | Recommendation based on the study (HTML) | `string` |
+  | date | Event time in WIB; same value as `local_datetime`, kept for legacy clients | `datetime:Y-m-d H:i:s` |
+  | local\_datetime | Event time in WIB | `datetime:Y-m-d H:i:s` |
+  | time\_zone | Time zone of `local_datetime`; always `WIB` | `string` |
+  | magnitude | Earthquake magnitude, [Richter Scale (SR)](https://magma.esdm.go.id/v1/edukasi/glossary/skala-richter) | `float` |
+  | kedalaman | Earthquake depth (hypocenter), kilometers | `float` |
+  | latitude | Earthquake latitude | `float` |
+  | longitude | Earthquake longitude | `float` |
+  | lokasi | Location description | `string` |
+  | kota\_terdekat | Nearest city to the epicenter | `string` |
+  | zone | Same value as `time_zone` (always `WIB`), kept for legacy clients | `string` |
+  | intensitas | Earthquake intensity, [MMI scale](https://magma.esdm.go.id/v1/edukasi/glossary/skala-mmi-modified-mercally-intensity); `null` when not reported | `string|null` |
+  | berpotensi\_tsunami | Whether the earthquake has tsunami potential | `boolean` |
+  | url | API URL for the event detail | `string` |
+  | thumbnail | Earthquake map image URL; `null` when the report has no map (most reports before 2026) | `string` / `null` |
+  | share.url | URL to the MAGMA Indonesia page for this event, for social sharing | `string` |
+  | share.description | Event description, for social sharing | `string` |
+}

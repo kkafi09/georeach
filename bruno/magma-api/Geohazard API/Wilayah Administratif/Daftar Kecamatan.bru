@@ -1,0 +1,15 @@
+meta {
+  name: Daftar Kecamatan
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{url}}/api/v2/area/cities/1107/districts
+  body: none
+  auth: inherit
+}
+
+docs {
+  Path: `/api/v2/area/cities/{city_id}/districts`. `city_id` is a string ID from Daftar Kabupaten dan Kota; this request uses `1107` (Kabupaten Aceh Barat) — replace it in the URL, e.g. `3273` for Kota Bandung. Lists only districts of that city or regency, sorted by name. An unknown city returns an empty list. Send a bearer JWT. The response contains success and a data array of {id, name} objects. Both fields are strings.
+}

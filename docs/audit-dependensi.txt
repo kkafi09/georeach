@@ -1,0 +1,12 @@
+$ cd apps/web && bun audit   # 2026-12-13 13:49 UTC
+bun audit v1.4.5 (a7733435c)
+
+No vulnerabilities found (checked 252 packages) [317.00ms]
+[exit 0]
+
+$ cd apps/api && bun audit   # 2026-12-13 13:49 UTC
+bun audit v1.4.5 (a7733435c)
+
+No vulnerabilities found (checked 252 packages) [242.00ms]
+[exit 0]
+

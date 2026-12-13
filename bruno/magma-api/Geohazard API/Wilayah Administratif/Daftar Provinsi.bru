@@ -1,0 +1,15 @@
+meta {
+  name: Daftar Provinsi
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{url}}/api/v2/area/provinces
+  body: none
+  auth: inherit
+}
+
+docs {
+  Lists provinces alphabetically. Use the selected province ID in the city and regency request. Send a bearer JWT. The response contains success and a data array of {id, name} objects. Both fields are strings.
+}

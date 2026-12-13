@@ -1,0 +1,10 @@
+meta {
+  name: Visual
+  seq: 4
+}
+
+docs {
+  Contains: **Visual Monitoring**, **Visual by ID**
+  
+  Live imagery from CCTV/IRCAM/Thermal cameras installed at monitored volcanoes, grouped by volcano. Images come straight from the outpost live stream — each call returns whatever frame was latest at that moment, and a given returned frame URL is immutable (always the same image). `Visual by ID` looks up a single camera by its natural key `{volcano_code}:{station}:{sensor}`.
+}

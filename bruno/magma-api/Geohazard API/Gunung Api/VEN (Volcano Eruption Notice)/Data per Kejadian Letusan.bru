@@ -1,0 +1,33 @@
+meta {
+  name: Data per Kejadian Letusan
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{url}}/api/v2/volcano/ven/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: 
+}
+
+docs {
+  This endpoint is used to get the detail of a single eruption event (VEN) by ID.
+  
+  Legacy path : /api/v1/home/gunung-api/informasi-letusan/{id}
+  
+  #### URL variable
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | id | Eruption event ID (UUID, field `id` on Daftar Kejadian Letusan) | `string(uuid)` |
+  
+  Response has the same shape as one item in **Daftar Kejadian Letusan**.
+  
+  #### Errors
+  
+  404 if id is not found.
+}

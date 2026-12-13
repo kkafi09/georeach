@@ -1,0 +1,19 @@
+meta {
+  name: Kejadian Letusan Terkini
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{url}}/api/v2/volcano/ven/latest
+  body: none
+  auth: inherit
+}
+
+docs {
+  This endpoint gives the latest reported eruption event (VEN), across all volcanoes in Indonesia.
+  
+  Legacy path : /api/v1/home/gunung-api/informasi-letusan/latest
+  
+  Response has the same shape as one item in **Daftar Kejadian Letusan**.
+}

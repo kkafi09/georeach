@@ -1,0 +1,26 @@
+meta {
+  name: Tingkat Aktivitas Gunung Api
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{url}}/api/v2/geohazard-dashboard/gunung-api
+  body: none
+  auth: inherit
+}
+
+docs {
+  Shows a summary of the number of volcanoes per current activity level — same data as Tingkat Aktivitas Gunung Api in the Gunung Api folder, re-served for dashboard use.
+  
+  #### Response
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | url | Not used by this endpoint, always an empty string | `string` |
+  | latest | Summary per activity level. Always 4 entries, one per level (a level with no volcano has `jumlah` `0` and an empty list) | `array` |
+  | latest\[\].level | Volcano activity level, `1` (lowest) to `4` (highest) | `int` |
+  | latest\[\].status | Activity level label, e.g. `Level I (Normal)`, `Level II (Waspada)`, `Level III (Siaga)`, `Level IV (Awas)` | `string` |
+  | latest\[\].jumlah | Number of volcanoes at this activity level | `int` |
+  | latest\[\].daftar\_gunungapi | Names of volcanoes at this activity level | `array` of `string` |
+}

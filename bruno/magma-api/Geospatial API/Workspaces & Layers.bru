@@ -1,0 +1,24 @@
+meta {
+  name: Workspaces & Layers
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{url}}/api/public/geohazard/map-layer/layers
+  body: none
+  auth: none
+}
+
+docs {
+  No auth. Lists the GeoServer workspaces this deployment allows, so a client does not have to hardcode them.
+  
+  GetCapabilities is disabled on the WMS Layer by default. Full layer names are provided directly to the requesting institution through a separate official channel upon request.
+  
+  #### Response
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | data.workspaces | Allowed GeoServer workspaces, the part before `:` in a WMS `layers` value | `array` of `string` |
+  | data.layers | Always an empty list on this public endpoint — layer names come through the official channel above | `array` |
+}

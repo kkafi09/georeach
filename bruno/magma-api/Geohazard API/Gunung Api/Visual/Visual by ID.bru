@@ -1,0 +1,33 @@
+meta {
+  name: Visual by ID
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{url}}/api/v2/volcano/visual/:id/detail
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: 
+}
+
+docs {
+  This endpoint is used to get the detail of a single CCTV/IRCAM/Thermal camera by id (natural key), taken from the `id` field on Visual Monitoring.
+  
+  id can be gathered from /api/v2/volcano/visual response
+  
+  #### URL variable
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | id | Camera natural key, format `{volcano_code}:{station}:{sensor}:{index}`, e.g. `KRA:LV93:CCTV:0` (`index` = camera number at that station, from 0). Any other shape returns 404 | `string` |
+  
+  Response has the same shape as one item in **Visual Monitoring**.
+  
+  #### Errors
+  
+  404 if id is not found / camera is not published.
+}

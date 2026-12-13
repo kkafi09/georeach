@@ -1,0 +1,74 @@
+meta {
+  name: Daftar VONA
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{url}}/api/v2/volcano/vona
+  body: none
+  auth: inherit
+}
+
+docs {
+  This endpoint is used to get the list of VONAs (Volcano Observatory Notice for Aviation) issued by volcano observation posts across Indonesia, newest first.
+  
+  Legacy path : /api/v1/vona
+  
+  #### Parameters
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | page | Page number, starting at 1. Each page contains up to 15 VONAs. | `int`, optional, default `1` |
+  
+  #### Response
+  
+  Response has 3 main keys: `data` (the VONAs, fields below), `links` and `meta`.
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | links | 4 keys:
+  1.  `first` — first page of data.
+  2.  `last` — last page of data.
+  3.  `prev` — previous page (`null` on the first page).
+  4.  `next` — next page (`null` on the last page).
+  
+   | `object` |
+  | meta | Additional endpoint info:
+  
+  1.  `current_page` — current page
+  2.  `from` — index of the first item on the current page.
+  3.  `last_page` — last page number
+  4.  `path` — API link for the current page.
+  5.  `per_page` — items per page.
+  6.  `to` — index of the last item on the current page
+  7.  `total` — total item count.
+  
+   | `object` |
+  
+  Fields inside `data`:
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | uuid | VONA ID; use it with **VONA by ID** | `string(uuid)` |
+  | noticenumber | VONA notice number; use it with CAP **VONA by Notice Number** | `string` |
+  | issued / issued\_utc | Issued time, local (`Y-m-d H:i:s`) / UTC (ISO 8601) | `string` |
+  | code\_id | Volcano code | `string` |
+  | smithsonian\_id | Volcano ID on the Smithsonian Global Volcanism Program | `int` |
+  | volcano | Volcano name | `string` |
+  | cu\_code | Current aviation color code | `string` |
+  | prev\_code | Previous aviation color code | `string` |
+  | location | Volcano coordinates (DMS format) | `string` |
+  | vas | Volcanic Activity Summary | `string` |
+  | vch\_summit | Ash column height above summit | `float` |
+  | vch\_asl | Ash column height above sea level (masl) | `int` |
+  | vch\_other | Ash column height, other notes | `string` |
+  | remarks | Additional notes | `string|null` |
+  | type | VONA type, e.g. `REAL` | `string` |
+  | sent | Whether the VONA has been sent to aviation | `boolean` |
+  | volcano\_information.code / .name | Volcano code and name | `string` |
+  | volcano\_information.latitude / .longitude / .elevation | Volcano location & elevation | `float` |
+  | description | Human-readable summary of the VONA (activity summary plus ash-cloud note) | `string` |
+  | share.url | URL to the MAGMA Indonesia page for this VONA, for social sharing | `string` |
+  | share.description | VONA summary, for social sharing | `string` |
+}

@@ -1,0 +1,17 @@
+meta {
+  name: Feed
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{url}}/api/public/cap/feed
+  body: none
+  auth: none
+}
+
+docs {
+  Shows the curated Atom feed of the latest VONAs and VENs, in CAP v1.2 format — the entry point for finding the Notice Number (VONA) and UUID (VEN) used by the other CAP endpoints.
+  
+  Response: Atom XML (`application/atom+xml`). Content changes as new notices are published, publicly cached for 30 seconds.
+}

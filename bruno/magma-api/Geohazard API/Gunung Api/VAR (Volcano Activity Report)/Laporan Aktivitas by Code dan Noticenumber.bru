@@ -1,0 +1,35 @@
+meta {
+  name: Laporan Aktivitas by Code dan Noticenumber
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{url}}/api/v2/volcano/var/:code/:noticenumber
+  body: none
+  auth: inherit
+}
+
+params:path {
+  code: 
+  noticenumber: 
+}
+
+docs {
+  This endpoint is used to view a single activity report (VAR) by volcano code and that report's notice number.
+  
+  Legacy path : /api/v1/magma-var/{code}/{noticenumber}
+  
+  #### URL variable
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | code | Volcano code | `string` |
+  | noticenumber | Report notice number (field `laporan_terakhir.noticenumber`) | `string` |
+  
+  Response has the same shape as one item in **Daftar Laporan**.
+  
+  #### Errors
+  
+  404 if the code + noticenumber combination is not found.
+}

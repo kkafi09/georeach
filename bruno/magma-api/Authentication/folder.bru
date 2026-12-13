@@ -1,0 +1,22 @@
+meta {
+  name: Authentication
+  seq: 1
+}
+
+docs {
+  Contains: **Login**
+  
+  Every `/api/v2/**` endpoint requires a Bearer token, obtained here first. Authentication is by `app_id` + `secret_key` — a credential pair issued by PVMBG, not a username/password. The token stays valid for the `app_id`'s whole subscription period (see `days_remaining` on the login response), not a fixed TTL; a disabled or expired `app_id` is rejected with `403`.
+  
+  To get an `app_id`/`secret_key` pair, submit a formal written request to PVMBG — by letter via email ([pvmbg@esdm.go.id](https://mailto:pvmbg@esdm.go.id)) or through the **PPID ESDM** ([https://ppid.esdm.go.id/](https://ppid.esdm.go.id/)) channel — including:
+  
+  1.  Full name
+      
+  2.  Active email
+      
+  3.  Contactable phone number
+      
+  4.  Institution/organization
+      
+  5.  Purpose of access
+}

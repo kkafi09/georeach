@@ -1,0 +1,33 @@
+meta {
+  name: VONA by ID
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{url}}/api/v2/volcano/vona/:uuid
+  body: none
+  auth: inherit
+}
+
+params:path {
+  uuid: 
+}
+
+docs {
+  This endpoint is used to get the detail of a single VONA by ID.
+  
+  Legacy path : /api/v1/vona/{uuid}
+  
+  #### URL variable
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | id | VONA ID (UUID, field `uuid` on Daftar VONA) | `string(uuid)` |
+  
+  Response has the same shape as one item in **Daftar VONA**.
+  
+  #### Errors
+  
+  404 if id is not found.
+}

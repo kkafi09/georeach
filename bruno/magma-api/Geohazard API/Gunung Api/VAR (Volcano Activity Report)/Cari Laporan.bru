@@ -1,0 +1,50 @@
+meta {
+  name: Cari Laporan
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{url}}/api/v2/volcano/var/filter
+  body: none
+  auth: inherit
+}
+
+params:query {
+  code: KRA
+  start_date: 2026-07-01
+  end_date: 2026-07-13
+}
+
+docs {
+  This endpoint is used to search a volcano's activity reports (VAR) within a date range.
+  
+  Legacy path : /api/v1/magma-var/filter
+  
+  #### Parameters
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | code | Volcano code | `string`, required |
+  | start\_date | Search start date | `date:YYYY-MM-DD`, optional — minimum `2015-05-01`, cannot be after today |
+  | end\_date | Search end date | `date:YYYY-MM-DD`, optional — must be ≥ start\_date, cannot be after today |
+  | page | Page number, starting at 1. Each page contains up to 15 reports. | `int`, optional, default `1` |
+  
+  #### Response
+  
+  Each item in `data` has the same shape as one item in **Daftar Laporan**.
+  
+  **Note:** this endpoint keeps the legacy _flat_ pagination format — the page info sits at the top level next to `data`, not inside `links` / `meta` like the other list endpoints.
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | data | Matching reports, newest first | `array` |
+  | current\_page | Current page | `int` |
+  | from / to | Index of the first / last item on the current page | `int` |
+  | last\_page | Last page number | `int` |
+  | per\_page | Items per page | `int` |
+  | total | Total item count | `int` |
+  | path | API link for this endpoint, without query | `string` |
+  | first\_page\_url / last\_page\_url | Link to the first / last page | `string` |
+  | prev\_page\_url / next\_page\_url | Link to the previous / next page; `null` when there is none | `string|null` |
+}

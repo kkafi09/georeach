@@ -1,0 +1,35 @@
+meta {
+  name: Laporan Aktivitas per Gunung Api
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{url}}/api/v2/volcano/var/:code
+  body: none
+  auth: inherit
+}
+
+params:path {
+  code: 
+}
+
+docs {
+  This endpoint is used to view a volcano's activity reports (VAR) by volcano code, newest first.
+  
+  Legacy path : /api/v1/magma-var/{code}
+  
+  #### URL variable
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | code | Volcano code, e.g. `KRA` | `string` |
+  
+  #### Parameters
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | page | Page number | `int`, optional, default `1` |
+  
+  Response has the same shape as one item in **Daftar Laporan**, wrapped in pagination (`data`, `links`, `meta`).
+}

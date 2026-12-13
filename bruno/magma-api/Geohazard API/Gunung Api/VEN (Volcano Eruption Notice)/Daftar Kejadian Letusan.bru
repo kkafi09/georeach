@@ -1,0 +1,74 @@
+meta {
+  name: Daftar Kejadian Letusan
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{url}}/api/v2/volcano/ven
+  body: none
+  auth: inherit
+}
+
+params:query {
+  page: 1
+}
+
+docs {
+  This endpoint is used to get the list of eruption events (VEN — Volcano Eruption Notice) reported by volcano observation posts across Indonesia, newest first.
+  
+  Legacy path : /api/v1/home/gunung-api/informasi-letusan?page=1
+  
+  #### Parameters
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | page | Page number, starting at 1. Each page contains up to 15 events. | `int`, optional, default `1` |
+  
+  #### Response
+  
+  Response has 3 main keys: `data` (the events, fields below), `links` and `meta`.
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | links | 4 keys:
+  1.  `first` — first page of data.
+  2.  `last` — last page of data.
+  3.  `prev` — previous page (`null` on the first page).
+  4.  `next` — next page (`null` on the last page).
+  
+   | `object` |
+  | meta | Additional endpoint info:
+  
+  1.  `current_page` — current page
+  2.  `from` — index of the first item on the current page.
+  3.  `last_page` — last page number
+  4.  `path` — API link for the current page.
+  5.  `per_page` — items per page.
+  6.  `to` — index of the last item on the current page
+  7.  `total` — total item count.
+  
+   | `object` |
+  
+  Fields inside `data`:
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | id | Eruption event ID; use it with **Data per Kejadian Letusan** | `string(uuid)` |
+  | code\_ga | Volcano code | `string` |
+  | nama\_gunung\_api | Volcano name | `string` |
+  | latitude / longitude / elevation | Volcano location & elevation | `float` |
+  | local\_date / local\_time | Event date & time (volcano's local time), e.g. `2026-12-08` / `19:10` | `date:Y-m-d` / `time:H:i` |
+  | local\_datetime | Formatted local date & time | `datetime:Y-m-d H:i:s` |
+  | time\_zone | Volcano's time zone | `enum:WIB,WITA,WIT` |
+  | iso\_datetime | Event time, ISO 8601 (UTC), e.g. `2026-12-08T12:10:00Z` | `string` |
+  | foto | Event photo URL (if any) | `string|null` |
+  | tingkat\_aktivitas | Volcano activity level at the time of the event, e.g. `Level III (Siaga)` | `string` |
+  | rekomendasi | Recommendation | `string` |
+  | deskripsi.visual | Visual description of the eruption | `string` |
+  | deskripsi.instrumental | Instrumental data description | `string` |
+  | pelapor | Reporter name | `string` |
+  | share.url | URL to the MAGMA Indonesia page for this event, for social sharing | `string` |
+  | share.description | Event summary, for social sharing | `string` |
+  | share.photo | Photo URL for social sharing (same as `foto`) | `string|null` |
+}

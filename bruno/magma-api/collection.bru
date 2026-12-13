@@ -1,0 +1,28 @@
+auth {
+  mode: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Private and Public Geohazard API (Application Programming Interface) for Indonesia — earthquakes, tsunamis, volcanic activity, and ground movements — published by Pusat Vulkanologi dan Mitigasi Bencana Geologi Indonesia - PVMBG (Center for Volcanology and Geological Hazard Mitigation, CVGHM), served in near real time, managed by Tim Kerja Instrumentasi, Data dan Informasi.
+  
+  This collection covers:
+  
+  1.  Volcano status: activity level, periodic activity reports (VAR), eruption events (VEN), aviation ash-cloud notices (VONA), CCTV/thermal camera imagery, and helicorder seismograms
+      
+  2.  Ground-movement (landslide) events and PVMBG's field response
+      
+  3.  Earthquake and tsunami-potential Geological Analysis
+      
+  4.  Cross-domain status summaries and dashboard aggregates (**Status dan Informasi**, **Geohazard Dashboard**)
+      
+  5.  A GeoServer WMS passthrough for rendering hazard map layers, plus a point-in-polygon geohazard lookup (**Geospatial API**)
+      
+  6.  CAP (Common Alerting Protocol) XML alerts for aviation and emergency-broadcast systems
+      
+  
+  Start at **Authentication > Login** to get a Bearer token — required for every hazard-domain endpoint under **Geohazard API**. **Geospatial API** and **Common Alerting Protocol (CAP)** need no token.
+}

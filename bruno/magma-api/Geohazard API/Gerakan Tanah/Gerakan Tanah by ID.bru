@@ -1,0 +1,61 @@
+meta {
+  name: Gerakan Tanah by ID
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{url}}/api/v2/ground-movement/65e862d6-9f63-4bca-9e76-f2088a01c3dc
+  body: none
+  auth: inherit
+}
+
+docs {
+  This endpoint is used to view a ground-movement event report's detail by report ID.
+  
+  * * *
+  
+  #### URL variable
+  
+  Example: `https://vsi.esdm.go.id/data/api/v2/ground-movement/{id}`
+  
+  `id` is the report ID (field `id` on **Daftar Tanggapan Gerakan Tanah**), so the URL becomes: `https://vsi.esdm.go.id/data/api/v2/ground-movement/65e862d6-9f63-4bca-9e76-f2088a01c3dc`
+  
+  Replace the ID at the end of this request's URL to look up another report. Every call increments the report's view count.
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | id | Ground-movement report ID | `string(uuid)` |
+  
+  Errors: `404` if `id` is not found or not published.
+  
+  * * *
+  
+  ### Responses
+  
+  Fields inside `data`:
+  
+  1.  `laporan` — general information about the ground-movement report.
+  2.  `rekomendasi` — given once a study and analysis of the event has been completed.
+  3.  `share` — for social media sharing.
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | laporan.id | Ground-movement report ID | `string(uuid)` |
+  | laporan.peta | URL to the Landslide Vulnerability Zone (ZKGT) map — **not yet implemented, currently always `null`** | `string|null` |
+  | laporan.pelapor | Name of the person who filed the response | `string` |
+  | laporan.judul | Ground-movement response title | `string` |
+  | laporan.local\_date | Event date in WIB, e.g. `2026-11-25` | `date:Y-m-d` |
+  | laporan.local\_time | Event time in WIB, **dash-separated**, e.g. `12-21-00` | `string:H-i-s` |
+  | laporan.local\_datetime | Event date and time in WIB, e.g. `2026-11-25 12:21:00` | `datetime:Y-m-d H:i:s` |
+  | laporan.time\_zone | Time zone of the local fields; always `WIB` | `string` |
+  | laporan.iso\_datetime | Event time, ISO 8601 with offset, e.g. `2026-11-25T12:21:00+07:00` | `datetime:Y-m-d\TH:i:sP` |
+  | laporan.updated\_at | Response update time, narrative form (Indonesian), e.g. `Diperbarui pada tanggal 25 November 2026, pukul 13:27:02 WIB` | `string` |
+  | laporan.tingkat\_kerentanan | Ground-movement vulnerability level — **not yet implemented, currently always an empty array `[]`** | `array` |
+  | laporan.deskripsi | Full report text (HTML), the same text shown on magma.esdm.go.id. Event responses: introduction, place and time, event type, impact, area condition and causative factor sections. Investigation reports: introduction, place and time and area condition | `string` |
+  | laporan.foto\_sosialisasi | Community outreach photo URL (single photo, not a collection) | `string|null` |
+  | laporan.foto\_kejadian | Event photo URLs (collection) | `array|null` |
+  | rekomendasi | Ground-movement event recommendation, as HTML fragments (one per line of the original text; join them in order to render) | `array|null` |
+  | share.url | URL to the MAGMA Indonesia page for this event, for social sharing | `string` |
+  | share.description | Event description, for social sharing | `string` |
+}

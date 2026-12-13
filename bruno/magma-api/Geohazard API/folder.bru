@@ -1,0 +1,38 @@
+meta {
+  name: Geohazard API
+  seq: 2
+}
+
+docs {
+  Public geohazard data for Indonesia, served in near real time. Most hazard-domain endpoints below follow one of four shapes:
+  
+  *   **Index** — list of available records
+      
+  *   **Show** — a single record by id
+      
+  *   **Latest** — the most recent record
+      
+  *   **Search/filter** — records matching query parameters (date range, `start_date`/`end_date` as `YYYY-MM-DD`, both bounded in UTC — not the volcano's local WIB/WITA)
+      
+  
+  **Geohazard Dashboard**'s endpoints are aggregation, not this shape; **Seismik**'s are image lookups, not this shape.
+  
+  Sub-folders group endpoints by hazard domain: **Status dan Informasi** (cross-domain summaries), **Gunung Api** (volcano: VAR/VEN/VONA/Visual/Seismik), **Gerakan Tanah** (ground movement/landslide), **Gempa Bumi** (earthquake/tsunami), and **Geohazard Dashboard** (aggregated summaries for dashboard use).
+  
+  Auth is set once, at the collection level, and applies to every hazard-domain endpoint above (Bearer token from **Authentication > Login**). **Geospatial API** and **Common Alerting Protocol (CAP)** need no token — the server ignores it there even though Postman still attaches one by inheritance.
+  
+  ### Rate limits
+  
+  Every `/api/v2` request is counted per credential (app\_id), not per IP:
+  
+  | Window | Limit |
+  | --- | --- |
+  | Per minute | 60 requests |
+  | Per day (resets 00:00 UTC = 07:00 WIB) | 5,000 requests |
+  
+  Over either limit the API answers `429` with a `Retry-After` header (seconds until the window resets) and `X-RateLimit-Limit`. The request is not served and not counted. Wait `Retry-After` seconds before retrying; don't retry in a loop.
+  
+  ```json
+  { "message": "Rate limit exceeded: 60 requests per minute" }
+  ```
+}

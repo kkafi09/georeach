@@ -1,0 +1,64 @@
+meta {
+  name: WMS Layer
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{url}}/api/public/geohazard/map-layer/wms
+  body: none
+  auth: none
+}
+
+params:query {
+  service: WMS
+  request: GetMap
+  layers: pmbgi:ga_rek
+  styles: 
+  format: image/png
+  transparent: true
+  version: 1.1.1
+  tiled: true
+  width: 256
+  height: 256
+  srs: EPSG:3857
+  bbox: 11892990.104947144,-724011.5319171896,11893601.601173425,-723400.0356909074
+}
+
+docs {
+  GeoServer WMS proxy via GeoWebCache — no auth. Single URL for GetMap, GetFeatureInfo and GetLegendGraphic; whatever your map client appends is forwarded as-is.
+  
+  This endpoint requires:
+  
+  *   `version=1.1.1`
+      
+  *   `srs`
+      
+  *   `tiled=true`
+      
+  *   a bbox aligned to the tile grid for that srs/zoom level
+      
+  
+  ### Operations
+  
+  *   **GetMap** (shown in this example): `layers`, `bbox`, `width`, `height`, `format`, `srs`, `version`, `tiled`
+      
+  *   **GetFeatureInfo**: same as GetMap plus `query_layers`, `info_format`, and click point `i`/`j`
+      
+  *   **GetLegendGraphic**: `layer` and `format` only
+      
+  
+  `layers` must be `workspace:layer_name` — see the sibling **Workspaces & Layers** request for allowed values.
+  
+  ### Integration
+  
+  Don't hand-build `bbox`/`width`/`height` yourself. Point a WMS tile layer (e.g. Leaflet's `L.tileLayer.wms`) at this URL and let it compute those per pan/zoom — see the Developer Integration note on this folder for an example.
+  
+  ### Errors
+  
+  A `404` can mean an unknown layer name **or** a misaligned bbox/grid request — it does not by itself confirm the layer name is wrong.
+  
+  ### Response
+  
+  Raw image bytes. `GetMap`/`GetLegendGraphic` responses are cached (`Cache-Control: public, max-age=3600`); `GetFeatureInfo` is not.
+}

@@ -1,0 +1,10 @@
+meta {
+  name: Common Alerting Protocol (CAP)
+  seq: 4
+}
+
+docs {
+  Contains: **VONA by Notice Number**, **VONA by Volcano**, **VEN by UUID**, **Feed**
+  
+  XML-formatted alerts in the [Common Alerting Protocol (CAP)](https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.html) v1.2 standard — an [OASIS](https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.html)\-developed, [ITU](https://www.itu.int/en/ITU-D/Emergency-Telecommunications/Pages/Common-Alerting-Protocol-and-Call-to-Action.aspx)\-adopted format that lets a single emergency alert broadcast across multiple communication networks simultaneously, suited to standard CAP consumer systems such as aviation warning systems. **Feed** (Atom XML) is the entry point: it lists the latest VONAs and VENs along with the Notice Number / UUID needed to fetch a single one via the other three endpoints. Content is real-time and requires no authentication.
+}

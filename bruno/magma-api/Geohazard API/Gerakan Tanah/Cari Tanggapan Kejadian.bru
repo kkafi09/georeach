@@ -1,0 +1,98 @@
+meta {
+  name: Cari Tanggapan Kejadian
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{url}}/api/v2/ground-movement/filter
+  body: none
+  auth: inherit
+}
+
+params:query {
+  start_date: 2026-01-01
+  end_date: 2026-07-13
+  search: 
+  province_id: 
+  city_id: 
+  page: 1
+}
+
+docs {
+  Returns published event responses and investigation reports. Send a bearer JWT. All query parameters are optional and combine with AND.
+  
+  #### Query parameters
+  
+  | Key | Meaning |
+  | --- | --- |
+  | start\_date | First event date, inclusive (YYYY-MM-DD). |
+  | end\_date | Last event date, inclusive (YYYY-MM-DD). |
+  | search | Case-insensitive partial match on title, author, source, location names and report text, including migrated reports. Also searches event type, impact and cause on event responses, and hamlet, findings and report output on investigations. |
+  | province\_id | Exact province ID from **Daftar Provinsi**. |
+  | city\_id | Exact city or regency ID from the selected province's **Daftar Kabupaten dan Kota**. |
+  | page | Page number, starting at 1. Each page contains up to 15 reports. |
+  
+  Example request
+  
+  `GET {{url}}/api/v2/ground-movement/filter?start_date=2026-01-01&end_date=2026-07-13&province_id=32&city_id=3273&search=longsor`
+  
+  * * *
+  
+  #### Responses
+  
+  Same shape as **Daftar Tanggapan Gerakan Tanah**:
+  
+  1.  Response has 3 main keys: `data`, `links`, and `meta`.
+  2.  Each main key has its own subkeys.
+  3.  `deskripsi`, `kerentanan` and `rekomendasi` are **plain-text excerpts**: HTML removed, cut at 300 characters with `…` appended when longer. The full text is on **Gerakan Tanah by ID** (use `id`).
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | data | Ground-movement events matching the filter | `array` |
+  | links | 4 keys:
+  1.  `first` — first page of data.
+  2.  `last` — last page of data.
+  3.  `prev` — previous page (`null` on the first page).
+  4.  `next` — next page (`null` on the last page).
+  
+   | `object` |
+  | meta | Additional endpoint info:
+  
+  1.  `current_page` — current page
+  2.  `from` — index of the first item on the current page.
+  3.  `last_page` — last page number
+  4.  `path` — API link for the current page.
+  5.  `per_page` — items per page.
+  6.  `to` — index of the last item on the current page
+  7.  `total` — total item count.
+  
+   | `object` |
+  
+  * * *
+  
+  Fields inside `data`:
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | id | Report ID (UUID); use it with **Gerakan Tanah by ID** | `string(uuid)` |
+  | judul | Ground-movement report title | `string` |
+  | pelapor | Report author name | `string` |
+  | local\_datetime | Local time of the event | `datetime:Y-m-d H:i:s` |
+  | updated\_at | Local time the report was last updated | `datetime:Y-m-d H:i:s` |
+  | time\_zone | Indonesian time zone | `enum:WIB,WITA,WIT` |
+  | iso\_datetime | Event time, ISO 8601 format | `datetime:Y-m-d\TH:i:sO` |
+  | latitude | Event latitude | `float` |
+  | longitude | Event longitude | `float` |
+  | provinsi | Province name | `string` |
+  | kabupaten\_kota | Regency/city name | `string` |
+  | kecamatan | District name | `string` |
+  | kelurahan | Village/sub-district name | `string` |
+  | deskripsi | Short event description (plain-text excerpt, max 300 characters + `…`) | `string` |
+  | kerentanan | Area condition / vulnerability (plain-text excerpt, max 300 characters + `…`); `null` when not filled in | `string|null` |
+  | rekomendasi | Recommendation (plain-text excerpt, max 300 characters + `…`). `null` means the response is still under field-team evaluation | `string|null` |
+  | url | URL to the related report detail | `string` |
+  | thumbnail | Report thumbnail image URL; `null` when the report has none | `string` / `null` |
+  | share.url | URL to the MAGMA Indonesia page for this event, for social sharing | `string` |
+  | share.description | Event description, for social sharing | `string` |
+}

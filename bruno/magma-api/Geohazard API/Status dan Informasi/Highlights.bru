@@ -1,0 +1,44 @@
+meta {
+  name: Highlights
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{url}}/api/v2/home/esdm
+  body: none
+  auth: inherit
+}
+
+docs {
+  Shows the latest geological hazard information: volcano activity levels, the latest ground-movement response and the latest earthquake.
+  
+  `gunung_api` keeps a legacy wrapper (`headers`, `original`, `exception`) for compatibility with existing ESDM clients; the level list itself is in `gunung_api.original`.
+  
+  * * *
+  
+  #### Response
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | gunung\_api | Volcano activity levels, legacy wrapper | `object` |
+  | gunung\_api.headers | Legacy field, always an empty object `{}` | `object` |
+  | gunung\_api.exception | Legacy field, always `null` | `null` |
+  | gunung\_api.original | One entry per activity level | `array` |
+  | gunung\_api.original\[\].level | Volcano activity level, `1` (lowest) to `4` (highest) | `int` |
+  | gunung\_api.original\[\].status | Activity level label, e.g. `Level I (Normal)`, `Level II (Waspada)`, `Level III (Siaga)`, `Level IV (Awas)` | `string` |
+  | gunung\_api.original\[\].jumlah | Number of volcanoes at this activity level | `int` |
+  | gunung\_api.original\[\].daftar\_gunungapi | Volcanoes at this activity level | `array` |
+  | gunung\_api.original\[\].daftar\_gunungapi\[\].name | Volcano name | `string` |
+  | gunung\_api.original\[\].daftar\_gunungapi\[\].date | Date this level took effect, **day first**, e.g. `07-12-2026` | `date:d-m-Y` |
+  | gerakan\_tanah | Latest ground-movement response; `null` when none | `object|null` |
+  | gerakan\_tanah.lokasi | Title of the latest ground-movement response, with location | `string` |
+  | gerakan\_tanah.date | Event date and time | `datetime:Y-m-d H:i:s` |
+  | gerakan\_tanah.url | Link to the event detail page | `string` |
+  | gerakan\_tanah.zone | Time zone; always `WIB` | `string` |
+  | gempa\_bumi | Latest earthquake; `null` when none | `object|null` |
+  | gempa\_bumi.lokasi | Earthquake area and magnitude, e.g. `MALUKUBRTDAYA, 5.4SR` | `string` |
+  | gempa\_bumi.date | Event date and time | `datetime:Y-m-d H:i:s` |
+  | gempa\_bumi.url | Link to the earthquake studies page | `string` |
+  | gempa\_bumi.zone | Time zone; always `WIB` | `string` |
+}

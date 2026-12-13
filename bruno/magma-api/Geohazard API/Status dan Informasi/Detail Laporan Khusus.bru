@@ -1,0 +1,53 @@
+meta {
+  name: Detail Laporan Khusus
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{url}}/api/v2/press-release/:route
+  body: none
+  auth: inherit
+}
+
+params:path {
+  route: 
+}
+
+docs {
+  This endpoint is used to get the detail of a single press release, including full content. `route` comes from the `route` field on Daftar Laporan Khusus. Every call to this endpoint increments the report's view count (hit).
+  
+  #### URL variable
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | route | Report slug (`route` field from Daftar Laporan Khusus) | `string` |
+  
+  #### Response
+  
+  Fields inside `data`:
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | id | Report ID | `string(uuid)` |
+  | title | Report title | `string` |
+  | route | Report slug | `string` |
+  | letter\_number | Official letter number | `string` |
+  | content | Full report content (HTML) | `string` |
+  | date | Publication date (UTC, ISO 8601) | `string` |
+  | author | Author name | `string` |
+  | status | Publication flag: `1` = published, `0` = not published | `int` |
+  | hit | Report view count (live counter) | `int` |
+  | volcano.code / volcano.name | Related volcano (if any) | `string|null` |
+  | categories | Report categories | `array<string>` |
+  | tags | Report tags | `array<string>` |
+  | documents\[\].name / .url / .caption | Document attachments; `caption` may be `null` | `array` |
+  | maps\[\].name / .url / .caption | Map attachments; `caption` may be `null` | `array` |
+  | images\[\].name / .url / .caption | Image attachments; `caption` may be `null` | `array` |
+  | thumbnail | Thumbnail image URL | `string` |
+  | detail\_url | Canonical URL of this report | `string` |
+  
+  #### Errors
+  
+  404 if `route` is not found.
+}

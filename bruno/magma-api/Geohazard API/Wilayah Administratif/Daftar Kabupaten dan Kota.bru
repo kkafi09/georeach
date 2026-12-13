@@ -1,0 +1,15 @@
+meta {
+  name: Daftar Kabupaten dan Kota
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{url}}/api/v2/area/provinces/11/cities
+  body: none
+  auth: inherit
+}
+
+docs {
+  Path: `/api/v2/area/provinces/{province_id}/cities`. `province_id` is a string ID from Daftar Provinsi; this request uses `11` (Aceh) — replace it in the URL, e.g. `32` for Jawa Barat. Lists only cities and regencies of that province, sorted by name. An unknown province returns an empty list. Send a bearer JWT. The response contains success and a data array of {id, name} objects. Both fields are strings.
+}

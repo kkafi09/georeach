@@ -1,0 +1,49 @@
+meta {
+  name: Geospatial API
+  seq: 3
+}
+
+docs {
+  Contains: **Geohazard Location Awareness**, **WMS Layer**, **Workspaces & Layers**
+  
+  Map-facing endpoints, independent of the `/api/v2` hazard-report endpoints above and requiring no Bearer token. **Geohazard Location Awareness** is a point-in-polygon lookup: given a coordinate, it returns the administrative area and any hazard zones (volcano, ground movement, earthquake, tsunami) that point falls inside. **WMS Layer** is a passthrough proxy to PVMBG's GeoServer (GetMap/GetFeatureInfo/GetLegendGraphic) for rendering hazard map tiles; **Workspaces & Layers** lists the GeoServer workspaces available through this proxy so a client doesn't have to hardcode them — full layer names are provided to requesting institutions through a separate official channel.
+  
+  ### Developer Integration
+  
+  `WMS Layer` is meant to sit behind a WMS-aware map client, not be called by hand — let the client compute `bbox`/`width`/`height` per pan/zoom. Both samples below use `stakeholder_pvmbg:Jabar_Zonasi`, the layer captured in this collection's own `WMS Layer` example; swap in any `workspace:layer_name` from `Workspaces & Layers`.
+  
+  **Leaflet** (`L.tileLayer.wms` forwards any option it doesn't recognize straight through as a query param, which is how `tiled` reaches the request):
+  
+  ```js
+  const map = L.map('map').setView([-6.2, 106.8], 8);
+  
+  L.tileLayer.wms('{{url}}/api/public/geohazard/map-layer/wms', {
+    layers: 'stakeholder_pvmbg:Jabar_Zonasi',
+    format: 'image/png',
+    transparent: true,
+    version: '1.1.1',   // this endpoint requires 1.1.1 — see "requires" above
+    tiled: true,         // GWC tiling hint, required — passed through as an extra param
+  }).addTo(map);
+  ```
+  
+  **Mapbox GL JS** (raster source; `{bbox-epsg-3857}` is substituted per tile by Mapbox GL itself):
+  
+  ```js
+  map.on('load', () => {
+    map.addSource('pvmbg-wms', {
+      type: 'raster',
+      tiles: [
+        '{{url}}/api/public/geohazard/map-layer/wms' +
+        '?service=WMS&request=GetMap&version=1.1.1&tiled=true' +
+        '&layers=stakeholder_pvmbg:Jabar_Zonasi&styles=&format=image/png&transparent=true' +
+        '&srs=EPSG:3857&width=256&height=256&bbox={bbox-epsg-3857}'
+      ],
+      tileSize: 256,
+    });
+  
+    map.addLayer({ id: 'pvmbg-wms-layer', type: 'raster', source: 'pvmbg-wms' });
+  });
+  ```
+  
+  Neither client needs a token — this endpoint is public. A `404` from either map still just means an unknown layer or a misaligned bbox, not an auth failure.
+}

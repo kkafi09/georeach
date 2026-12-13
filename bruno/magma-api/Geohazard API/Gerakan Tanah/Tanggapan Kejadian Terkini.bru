@@ -1,0 +1,45 @@
+meta {
+  name: Tanggapan Kejadian Terkini
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{url}}/api/v2/ground-movement/latest
+  body: none
+  auth: inherit
+}
+
+docs {
+  This endpoint is used to give the detail of the latest ground-movement event report. Same response shape as **Gerakan Tanah by ID**. Every call increments that report's view count.
+  
+  * * *
+  
+  #### Responses
+  
+  Fields inside `data`:
+  
+  1.  `laporan` — general information about the ground-movement report.
+  2.  `rekomendasi` — given once a study and analysis of the event has been completed.
+  3.  `share` — for social media sharing.
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | laporan.id | Ground-movement report ID | `string(uuid)` |
+  | laporan.peta | URL to the Landslide Vulnerability Zone (ZKGT) map — **not yet implemented, currently always `null`** | `string|null` |
+  | laporan.pelapor | Name of the person who filed the response | `string` |
+  | laporan.judul | Ground-movement response title | `string` |
+  | laporan.local\_date | Event date in WIB, e.g. `2026-11-25` | `date:Y-m-d` |
+  | laporan.local\_time | Event time in WIB, **dash-separated**, e.g. `12-21-00` | `string:H-i-s` |
+  | laporan.local\_datetime | Event date and time in WIB, e.g. `2026-11-25 12:21:00` | `datetime:Y-m-d H:i:s` |
+  | laporan.time\_zone | Time zone of the local fields; always `WIB` | `string` |
+  | laporan.iso\_datetime | Event time, ISO 8601 with offset, e.g. `2026-11-25T12:21:00+07:00` | `datetime:Y-m-d\TH:i:sP` |
+  | laporan.updated\_at | Response update time, narrative form (Indonesian), e.g. `Diperbarui pada tanggal 25 November 2026, pukul 13:27:02 WIB` | `string` |
+  | laporan.tingkat\_kerentanan | Ground-movement vulnerability level — **not yet implemented, currently always an empty array `[]`** | `array` |
+  | laporan.deskripsi | Full report text (HTML), the same text shown on magma.esdm.go.id. Event responses: introduction, place and time, event type, impact, area condition and causative factor sections. Investigation reports: introduction, place and time and area condition | `string` |
+  | laporan.foto\_sosialisasi | Community outreach photo URL (single photo, not a collection) | `string|null` |
+  | laporan.foto\_kejadian | Event photo URLs (collection) | `array|null` |
+  | rekomendasi | Ground-movement event recommendation, as HTML fragments (one per line of the original text; join them in order to render) | `array|null` |
+  | share.url | URL to the MAGMA Indonesia page for this event, for social sharing | `string` |
+  | share.description | Event description, for social sharing | `string` |
+}

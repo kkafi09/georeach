@@ -1,0 +1,31 @@
+meta {
+  name: Rekomendasi Teknis
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{url}}/api/v2/geohazard-dashboard/rektek
+  body: none
+  auth: inherit
+}
+
+docs {
+  This endpoint is used to get a summary of the latest technical recommendations across 3 domains: latest press release, latest ground-movement response, and latest earthquake geological analysis. Any of these keys can be `null` if that domain has never had published data.
+  
+  #### Response
+  
+  The response is a plain JSON object with `lapsus`, `gerakan-tanah` and `analisis-geologi` at the top level — **no** `success`/`data` wrapper. Note the keys use hyphens, not underscores.
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | lapsus.date | Publication date of the latest press release, `Y-m-d H:i:s` | `string|null` |
+  | lapsus.context | Title of the latest press release | `string|null` |
+  | lapsus.url | URL to the latest press release on MAGMA Indonesia | `string|null` |
+  | gerakan-tanah.date | Date of the latest ground-movement event (response or investigation, whichever is newer), `Y-m-d H:i:s` | `string|null` |
+  | gerakan-tanah.context | Title of the latest ground-movement event | `string|null` |
+  | gerakan-tanah.url | URL to the latest ground-movement event detail | `string|null` |
+  | analisis-geologi.date | Date of the latest earthquake study, `Y-m-d H:i:s` | `string|null` |
+  | analisis-geologi.context | Title of the latest earthquake study | `string|null` |
+  | analisis-geologi.url | URL to the latest earthquake study | `string|null` |
+}

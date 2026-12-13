@@ -1,0 +1,21 @@
+meta {
+  name: VONA by Volcano
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{url}}/api/public/cap/vona/latest/:smithsonianId
+  body: none
+  auth: none
+}
+
+params:path {
+  smithsonianId: 
+}
+
+docs {
+  Shows the latest VONA for a single volcano, in CAP v1.2 XML format. The path parameter is the Smithsonian ID (not the PVMBG volcano code) — available from [https://volcano.si.edu/](https://volcano.si.edu/) or from the `smithsonian_id` field on Daftar VONA / Daftar Gunung Api Aktif.
+  
+  Response: XML. Since "latest" changes over time, publicly cached for only 30 seconds.
+}

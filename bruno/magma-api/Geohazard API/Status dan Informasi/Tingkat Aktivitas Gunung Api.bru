@@ -1,0 +1,30 @@
+meta {
+  name: Tingkat Aktivitas Gunung Api
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{url}}/api/v2/volcano/list/status
+  body: none
+  auth: inherit
+}
+
+docs {
+  Shows current volcano activity level information.
+  
+  Legacy path : /api/v1/home/gunung-api/status
+  
+  * * *
+  
+  #### Response
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | url | URL to the MAGMA Indonesia page for current volcano activity levels | `string` |
+  | latest | Current volcano activity levels, one entry per level | `array` |
+  | latest\[\].level | Volcano activity level, `1` (lowest) to `4` (highest) | `int` |
+  | latest\[\].status | Activity level label, e.g. `Level I (Normal)`, `Level II (Waspada)`, `Level III (Siaga)`, `Level IV (Awas)` | `string` |
+  | latest\[\].jumlah | Number of volcanoes at this activity level | `int` |
+  | latest\[\].daftar\_gunungapi | Names of the volcanoes at this activity level | `array` of `string` |
+}

@@ -1,0 +1,73 @@
+meta {
+  name: Daftar Laporan Khusus
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{url}}/api/v2/press-release
+  body: none
+  auth: inherit
+}
+
+params:query {
+  page: 1
+  limit: 10
+  volcode: KRA
+  end_date: 2026-07-25
+}
+
+docs {
+  This endpoint is used to get the list of PVMBG press releases (Laporan Khusus). Response contains metadata only (no HTML content) — use Detail Laporan Khusus for the full content.
+  
+  #### Parameters
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | search | Free-text search on report title | `string`, optional |
+  | page | Page number, starting at 1 | `int`, optional, default `1` |
+  | limit | Items per page. Default 15, max 100 (larger values return 100) | `int`, optional |
+  | volcode | Filter by volcano code | `string`, optional |
+  | start\_date | Start of publication date range (inclusive) | `date:YYYY-MM-DD`, optional |
+  | end\_date | End of publication date range (inclusive) | `date:YYYY-MM-DD`, optional |
+  
+  #### Response
+  
+  Response has 3 main keys: `data` (the reports, fields below), `links` and `meta`.
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | links | 4 keys:
+  1.  `first` — first page of data.
+  2.  `last` — last page of data.
+  3.  `prev` — previous page (`null` on the first page).
+  4.  `next` — next page (`null` on the last page).
+  
+   | `object` |
+  | meta | Additional endpoint info:
+  
+  1.  `current_page` — current page
+  2.  `from` — index of the first item on the current page.
+  3.  `last_page` — last page number
+  4.  `path` — API link for the current page.
+  5.  `per_page` — items per page.
+  6.  `to` — index of the last item on the current page
+  7.  `total` — total item count.
+  
+   | `object` |
+  
+  Fields inside `data`:
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | id | Report ID | `string(uuid)` |
+  | title | Report title | `string` |
+  | route | Slug, used as the path parameter on Detail Laporan Khusus | `string` |
+  | letter\_number | Official letter number of the report | `string` |
+  | date | Publication date (UTC, ISO 8601) | `string` |
+  | author | Author name | `string` |
+  | volcano.code | Related volcano code (if any) | `string|null` |
+  | volcano.name | Related volcano name (if any) | `string|null` |
+  | thumbnail | Report thumbnail image URL | `string` |
+  | detail\_url | URL to Detail Laporan Khusus | `string` |
+}

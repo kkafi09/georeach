@@ -1,0 +1,44 @@
+meta {
+  name: Daftar Laporan
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{url}}/api/v2/volcano/var
+  body: none
+  auth: inherit
+}
+
+docs {
+  Gets the latest activity report (Volcano Activity Report) for every volcano in Indonesia — one latest report per volcano.
+  
+  Legacy path : /api/v1/magma-var
+  
+  #### Response
+  
+  The response is a plain JSON **array** (no `data` wrapper, no pagination), one item per volcano.
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | gunung\_api.code | Volcano code | `string` |
+  | gunung\_api.nama | Volcano name | `string` |
+  | gunung\_api.deskripsi | Volcano description | `string` |
+  | gunung\_api.status | Volcano activity level, `1` (Normal) to `4` (Awas) | `int` |
+  | gunung\_api.koordinat.latitude / .longitude | Volcano coordinates | `float` |
+  | gunung\_api.elevation | Volcano elevation (masl) | `float` |
+  | laporan\_terakhir.noticenumber | Report notice number; use it with **Laporan Aktivitas by Code dan Noticenumber** | `string` |
+  | laporan\_terakhir.tanggal | Report date | `date:Y-m-d` |
+  | laporan\_terakhir.dibuat\_oleh | Reporter name | `string` |
+  | laporan\_terakhir.visual.deskripsi | Visual description (visibility + smoke) | `string` |
+  | laporan\_terakhir.visual.lainnya | Other visual information | `string` |
+  | laporan\_terakhir.visual.foto | Visual observation photo URL | `string|null` |
+  | laporan\_terakhir.klimatologi.deskripsi | Climatology description | `string` |
+  | laporan\_terakhir.gempa.deskripsi | Seismicity descriptions | `array<string>` |
+  | laporan\_terakhir.gempa.grafik | Seismicity chart image URL; empty string `""` when there is no chart (currently the case for all reports) | `string` |
+  | laporan\_terakhir.rekomendasi | Recommendation | `string` |
+  | url | API URL of this report (**Laporan Aktivitas by Code dan Noticenumber**) | `string` |
+  | share.url | URL to the MAGMA Indonesia page for this report, for social sharing | `string` |
+  | share.description | Report summary, for social sharing | `string` |
+  | share.photo | Photo URL for social sharing (same as `laporan_terakhir.visual.foto`) | `string|null` |
+}

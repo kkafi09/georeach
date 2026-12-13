@@ -1,0 +1,67 @@
+meta {
+  name: Geohazard Location Awareness
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{url}}/api/public/geohazard/my-location
+  body: none
+  auth: none
+}
+
+params:query {
+  lat: -7.542
+  lng: 110.446
+}
+
+docs {
+  No auth required. Point-in-polygon hazard lookup — given a coordinate, returns the administrative area (province/regency) and any hazard zones (volcano, ground movement, earthquake, tsunami) it falls inside.
+  
+  ### Params
+  
+  | Param | Required | Range |
+  | --- | --- | --- |
+  | `lat` | yes | \-11.5 to 6.5 |
+  | `lng` | yes | 94.5 to 141.5 |
+  
+  Range covers Indonesia. Out-of-range or missing values return `400`.
+  
+  ### Response
+  
+  ```json
+  {
+    "success": true,
+    "data": {
+      "provinsi": "JAWA TENGAH",
+      "kab_kota": "MAGELANG",
+      "volcano": { "id": 254, "namobj": "MERAPI", "...": "..." },
+      "volcano_advisory": null,
+      "ground_movement": { "unsur": "Tinggi", "...": "..." },
+      "earthquake": { "kelas": "Kawasan Rawan Bencana Gempabumi Rendah", "...": "..." },
+      "tsunami": null
+    }
+  }
+  ```
+  
+  Each hazard field (`volcano`, `volcano_advisory`, `ground_movement`, `earthquake`, `tsunami`) is `null` when the coordinate falls outside that hazard's mapped zones.
+  
+  | Key | Overview |
+  | --- | --- |
+  | `provinsi` / `kab_kota` | Province and regency/city the point falls in |
+  | `volcano` | Volcano Disaster-Prone Area (KRB). `namobj` = volcano name, `indga` = KRB level (`1`–`3`, higher is more dangerous), `remark` = description of the zone |
+  | `volcano_advisory` | Modelled/predicted volcano overlay that is **not** a KRB zone (e.g. "Pemodelan Lahar", "Prakiraan Rombakan"; `indga` = `0`). Provisional: show its `remark`, which carries the "survei deliniasi akurat masih berlangsung" disclaimer, and never present it as a KRB level |
+  | `ground_movement` | Ground-movement vulnerability zone. `unsur` = level (e.g. `Tinggi`), `keterangan` = description, `wilayah` / `zona` = area and zone name |
+  | `earthquake` | Earthquake Disaster-Prone Area. `kelas` = class name, `namobj` = description (MMI range), `krbid` = class ID |
+  | `tsunami` | Tsunami Disaster-Prone Area. `unsur` = level, `wilayah` = area, `tahun` = map year |
+  
+  The remaining keys inside each hazard object (`id`, `objectid`, `object_id1`, `fcode`, `lcode`) are the source map-layer's own feature IDs and codes, passed through as-is; they identify the polygon and carry no meaning for display.
+  
+  ### Rate limit
+  
+  60 requests/second per caller IP. Exceeding it returns `429`:
+  
+  ```json
+  { "success": false, "message": "Too many requests, please try again shortly" }
+  ```
+}

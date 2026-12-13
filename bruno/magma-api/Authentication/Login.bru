@@ -1,0 +1,63 @@
+meta {
+  name: Login
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{url}}/api/login/stakeholder
+  body: none
+  auth: none
+}
+
+params:query {
+  app_id: {{app-id}}
+  secret_key: {{app-secret}}
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.token) {
+    bru.setEnvVar("token", res.body.token);
+  }
+}
+
+docs {
+  This endpoint is used to get an access token (Bearer) before calling any /api/v2/\*\* endpoint. Authenticates with an app\_id and secret\_key issued by PVMBG, not a username/password.
+  
+  #### Parameters
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | app\_id | Application ID (UUID) issued by PVMBG | `string(uuid)`, query param |
+  | secret\_key | Secret key paired with that app\_id | `string`, query param |
+  
+  The token is valid for the app\_id's subscription period (see `days_remaining`), not a fixed interval. A disabled or expired app\_id is rejected (403). It expires at the end of the `expired_at` day: 00:00 UTC (07:00 WIB) the next day. Revoking or disabling the app\_id ends it at once (401).
+  
+  **Log in once, store the token and reuse it on every request until it expires.** Don't log in before each call: logins are limited per app\_id (see Limits below).
+  
+  #### Response
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | token | Bearer token, sent as `Authorization: Bearer {token}` on every /api/v2/\*\* request | `string` |
+  | type | Always "Bearer" | `string` |
+  | days\_remaining | Days left on the app\_id's validity, computed from expired\_at | `int` |
+  | expired\_at | app\_id expiry date | `string` |
+  
+  #### Errors
+  
+  | Code | Cause |
+  | --- | --- |
+  | 401 | app\_id is not a valid UUID, or app\_id / secret\_key don't match (same message for both: `Invalid app_id or secret_key`) |
+  | 403 | app\_id disabled or past expired\_at |
+  | 429 | Login limit reached for this app\_id (see Limits). The `Retry-After` header gives the seconds to wait |
+  
+  #### Limits
+  
+  Counted per app\_id, over one hour from the first attempt.
+  
+  | Limit | Value | Over the limit (429) |
+  | --- | --- | --- |
+  | Successful logins | 1 per hour | `Login limit reached; reuse your existing token` |
+  | Failed attempts | 10 per hour | `Too many failed login attempts; try again later`, even with the correct secret\_key, until `Retry-After` has passed |
+}

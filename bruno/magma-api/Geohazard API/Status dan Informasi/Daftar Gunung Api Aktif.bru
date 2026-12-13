@@ -1,0 +1,39 @@
+meta {
+  name: Daftar Gunung Api Aktif
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{url}}/api/v2/volcano/list
+  body: none
+  auth: inherit
+}
+
+docs {
+  Use this endpoint to get basic volcano data such as volcano `code`, `name`, and location coordinates.
+  
+  The response is a plain JSON **array** (no `data` wrapper, no pagination), one item per volcano.
+  
+  * * *
+  
+  #### Responses
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | ga\_code | Volcano code | `string` |
+  | ga\_nama\_gapi | Volcano name | `string` |
+  | ga\_kab\_gapi | Volcano's regency | `string` |
+  | ga\_prov\_gapi | Volcano's province | `string` |
+  | ga\_koter\_gapi | Nearest city/regency to the volcano | `string` |
+  | ga\_elev\_gapi | Volcano elevation, meters above sea level | `float` |
+  | ga\_lat\_gapi | Volcano latitude | `float` |
+  | ga\_lon\_gapi | Volcano longitude | `float` |
+  | ga\_status | Volcano activity level, `1` (lowest) to `4` (highest). See [Tingkat Aktivitas Gunung Api](https://magma.esdm.go.id/v1/edukasi/tingkat-aktivitas-gunung-api) | `int` |
+  | has\_vona | Whether the volcano has VONA information | `boolean` |
+  | url | URL to the volcano's activity report list (**Laporan Aktivitas per Gunung Api**) | `string` |
+  | smithsonian\_id | Volcano ID on the Smithsonian Global Volcanism Program; use it with CAP **VONA by Volcano** | `int` |
+  | since.date | Date this activity level was last set | `date:Y-m-d` |
+  | since.timezone\_type | UTC offset of the volcano's time zone, in hours: `7` (WIB), `8` (WITA), `9` (WIT) | `int` |
+  | since.timezone | Time zone of the volcano (for the since.date field), e.g. `Asia/Jakarta`, `Asia/Makassar`, `Asia/Jayapura` | `string` |
+}

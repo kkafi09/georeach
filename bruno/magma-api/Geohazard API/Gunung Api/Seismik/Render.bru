@@ -1,0 +1,35 @@
+meta {
+  name: Render
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{url}}/api/v2/volcano/helicorder/:scnl/detail
+  body: none
+  auth: inherit
+}
+
+params:path {
+  scnl: 
+}
+
+docs {
+  This endpoint is used to get the detail of a single seismometer, including the full-size helicorder image, by SCNL code.
+  
+  Legacy path : /api/winston/helicorder/{scnl}
+  
+  #### URL variable
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | scnl | Seismometer SCNL code (`scnl` field on Helicorder), e.g. `PSAG_EHZ_VG_00` | `string` |
+  
+  Response has the same shape as one item in **Helicorder**; `preview.url` on this endpoint points to the full-size helicorder image (not the thumbnail).
+  
+  The helicorder image is rendered on-demand (not a static file) and refreshes every few minutes — don't cache this URL client-side for longer than a few minutes.
+  
+  #### Errors
+  
+  404 if scnl is not found / seismometer is not published.
+}

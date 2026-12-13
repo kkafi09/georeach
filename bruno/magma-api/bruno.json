@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "MAGMA - OPEN API v2 (Public)",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

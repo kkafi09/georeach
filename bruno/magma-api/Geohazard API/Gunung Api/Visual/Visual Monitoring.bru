@@ -1,0 +1,53 @@
+meta {
+  name: Visual Monitoring
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{url}}/api/v2/volcano/visual
+  body: none
+  auth: inherit
+}
+
+docs {
+  This endpoint is used to get the list of active, published CCTV/IRCAM/Thermal cameras, grouped by volcano. Images come straight from outpost-hub live stream; each request returns whatever frame is latest at that moment.
+  
+  Legacy path : /api/v1/home/gunung-api/cctv
+  
+  #### Parameters
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | volcano\_code | Filter by volcano code | `string`, optional |
+  | page | Page number, **starting at 0** (not 1) | `int`, optional, default `0` |
+  | size | Items per page | `int`, optional, default `10` |
+  | search | Case-insensitive partial match on volcano name or station | `string`, optional |
+  
+  Example: `{{url}}/api/v2/volcano/visual?volcano_code=KRA&page=0&size=20`
+  
+  #### Response
+  
+  Inside `data`:
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | total | Total number of cameras matching the filter | `int` |
+  | offset | Index of the first item on this page (`page × size`) | `int` |
+  | limit | Items per page (the `size` sent) | `int` |
+  | data | The cameras, fields below | `array` |
+  
+  Fields inside `data.data`:
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | id | Camera natural key `{volcano_code}:{station}:{sensor}:{index}`, e.g. `KRA:LV93:CCTV:0`, used on **Visual by ID** | `string` |
+  | volcano\_code / volcano\_name | Volcano the camera belongs to | `string` |
+  | station | Observation station name | `string` |
+  | sensor | Sensor type | `enum:CCTV,IRCAM,THERMAL` |
+  | hit | View count for this camera | `int` |
+  | captured\_at | Timestamp of the latest frame, UTC ISO 8601 (can be null, and can look stale — that means the camera is having issues, not a bug) | `datetime|null` |
+  | urls | Image URLs (static, immutable per frame) | `array` of `string` |
+  
+  **Note:** frames are immutable — a given URL always returns the same image forever. Call this endpoint again for the latest frame.
+}

@@ -1,0 +1,21 @@
+meta {
+  name: VEN by UUID
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{url}}/api/public/cap/ven/:uuid
+  body: none
+  auth: none
+}
+
+params:path {
+  uuid: 
+}
+
+docs {
+  Shows a single eruption event (VEN), in CAP v1.2 XML format. UUID can be obtained from Feed or from the `id` field on Daftar Kejadian Letusan.
+  
+  Response: XML. Immutable per notice, publicly cached for 6 hours.
+}

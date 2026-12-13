@@ -1,0 +1,53 @@
+meta {
+  name: Helicorder
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{url}}/api/v2/volcano/helicorder
+  body: none
+  auth: inherit
+}
+
+docs {
+  This endpoint is used to get the list of active, published seismometers, with a preview of their helicorder recording.
+  
+  Legacy path : /api/winston/helicorder
+  
+  #### Parameters
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | volcano\_code | Filter by volcano code | `string`, optional |
+  | page | Page number, **starting at 0** (not 1) | `int`, optional, default `0` |
+  | size | Items per page | `int`, optional, default `10` |
+  | search | Case-insensitive partial match on volcano name | `string`, optional |
+  
+  Example: `{{url}}/api/v2/volcano/helicorder?volcano_code=SMR&page=0&size=20`
+  
+  #### Response
+  
+  Inside `data`:
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | total | Total number of seismometers matching the filter | `int` |
+  | offset | Index of the first item on this page (`page × size`) | `int` |
+  | limit | Items per page (the `size` sent) | `int` |
+  | data | The seismometers, fields below | `array` |
+  
+  Fields inside `data.data`:
+  
+  | Key | Overview | Value |
+  | --- | --- | --- |
+  | id | Internal seismometer ID (opaque, don't parse it) | `int` |
+  | volcano\_code / volcano\_name | Volcano the seismometer belongs to | `string` |
+  | scnl | SCNL code (Station\_Channel\_Network\_Location) — used on **Render** | `string` |
+  | station / channel / network / location | SCNL components, split from the `scnl` field | `string` |
+  | hit | View count | `int` |
+  | preview.url | Helicorder preview image URL (thumbnail size). When the station has no recent data the image is a "No helicorder data" placeholder (still `200 image/png`) | `string` |
+  | preview.original\_file\_name | File name of the image, `{scnl}.png` | `string` |
+  | preview.token | Legacy field, always `null` | `null` |
+  | preview.caption | Legacy field, always `null` | `null` |
+}

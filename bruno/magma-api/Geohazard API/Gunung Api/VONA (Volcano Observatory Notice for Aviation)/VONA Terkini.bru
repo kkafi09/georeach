@@ -1,0 +1,19 @@
+meta {
+  name: VONA Terkini
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{url}}/api/v2/volcano/vona/latest
+  body: none
+  auth: inherit
+}
+
+docs {
+  Shows the latest VONA across all volcanoes in Indonesia.
+  
+  Legacy path : /api/v1/vona/latest
+  
+  Response has the same shape as one item in **Daftar VONA**.
+}
